@@ -72,3 +72,14 @@ Production hosting and performance still require verification.
 ## AI Assistance
 
 I used ChatGPT to assist with implementation, debugging, prompt improvement, and documentation. I executed the commands and tested the application.
+
+## Hosted Verification — December 1, 2026
+
+The production deployment and CI workflows passed for commit ae5c37b.
+
+The hosted RAG API returned HTTP 200 and correctly identified the Netflix research methods.
+
+An overlapping request initially returned HTTP 429 because the application allows one request at a time. Retrying successfully returned an answer.
+
+- Hosted application: https://jiyeonchoi.xyz/rag
+- [Hosted test evidence](evidence/rag-hosted-test.json)
