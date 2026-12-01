@@ -1,0 +1,8 @@
+{
+  "question": "What research methods were used in the Netflix project?",
+  "source": "portfolio.txt",
+  "chunk_id": "portfolio-2",
+  "retrieved_passage": "The Netflix UX Research project explores how users experience difficulty choosing content on Netflix. The research uses interviews, qualitative coding, and affinity mapping.",
+  "answer": "The Netflix project used a combination of qualitative and quantitative research methods to explore the user experience on Netflix. The research methods used included:\n\n1. **Interviews**: Conducted in-depth interviews with users to understand their preferences, pain points, and expectations. The interviews were conducted in-person, online, or via video conferencing.\n\n2. **Qualitative Coding**: Used in-depth coding to identify patterns and themes in user responses. The coding was based on the user's responses to various",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+}

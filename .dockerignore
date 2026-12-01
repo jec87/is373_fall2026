@@ -7,3 +7,8 @@ node_modules
 *.log
 *.tsbuildinfo
 README.md
+
+rag/.venv/
+rag/data/
+rag/**/__pycache__/
+is218-rps/

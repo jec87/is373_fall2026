@@ -13,6 +13,7 @@ export function Header() {
         {[
           ["/work", "Work"],
           ["/about", "About"],
+          ["/rag", "AI Assistant"],
           ["/learn", "Field guide"],
           ["/studio", "Make it yours"],
         ].map(([href, label]) => (
