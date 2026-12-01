@@ -11,8 +11,8 @@ export default function Work() {
         title="Show the work. Share the thinking."
       >
         <p>
-          Three sample briefs to show how a case study can work. Replace these
-          with your own projects, contributions, and evidence.
+          Selected academic projects exploring user research, interface design,
+          and product development.
         </p>
       </PageIntro>
       <div className="work-list">
@@ -25,11 +25,11 @@ export default function Work() {
               height={560}
             />
             <div>
-              <p className="eyebrow">0{i + 1} / SAMPLE BRIEF</p>
+              <p className="eyebrow">0{i + 1} / IN PROGRESS</p>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
               <p className="small-note">{project.discipline}</p>
-              <span className="text-link">View the case-study structure ↗</span>
+              <span className="text-link">View case study ↗</span>
             </div>
           </Link>
         ))}

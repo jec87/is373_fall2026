@@ -22,8 +22,8 @@ export default function Home() {
           </h1>
 
           <p>
-            HCI student exploring the connection between people, design, and
-            technology.
+            Aspiring UX/UI designer exploring the connection between people,
+            design, and technology.
             <br />
             Creating simple and thoughtful digital experiences.
           </p>
@@ -69,7 +69,7 @@ export default function Home() {
             <h2>Start with a question.</h2>
           </div>
           <Link className="text-link" href="/work">
-            All sample projects ↗
+            All projects ↗
           </Link>
         </div>
 
@@ -90,7 +90,7 @@ export default function Home() {
               </div>
 
               <div className="project-meta">
-                <span>0{i + 1} / SAMPLE PROJECT</span>
+                <span>0{i + 1} / IN PROGRESS</span>
                 <span aria-hidden="true">↗</span>
               </div>
 

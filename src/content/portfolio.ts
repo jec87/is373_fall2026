@@ -1,7 +1,7 @@
 // Students: personalize this file first. All projects below are explicitly labeled examples.
 export const portfolio = {
   name: "Jiyeon Choi",
-  role: "HCI Student & Aspiring UX Designer",
+  role: "Aspiring UX/UI Designer",
   intro:
     "I create simple, thoughtful digital experiences by combining design, technology, and an understanding of how people interact with products.",
   email: "jec87@njit.edu",
@@ -9,50 +9,46 @@ export const portfolio = {
 };
 export const projects = [
   {
-    slug: "campus-compass",
-    title: "Campus Compass",
-    discipline: "UX research / Product design",
+    slug: "netflix-ux-research",
+    title: "Netflix UX Research",
+    discipline: "UX Research",
     image: "/styles/swiss.svg",
-    imageAlt: "Swiss typographic study with black lettering and a red circle",
-    summary: "Making the first week on campus a little less overwhelming.",
-    problem:
-      "New students need to find buildings and essential services while learning an unfamiliar campus.",
+    imageAlt: "Illustrative graphic for Netflix research",
+    summary: "Exploring how users experience content overload on Netflix.",
+    problem: "Users may feel overwhelmed when choosing what to watch.",
     process:
-      "Start with interviews about the first-week experience. Map the most common tasks, sketch a location finder, then test the route instructions with classmates.",
+      "Conducted interviews and organized responses using qualitative coding and affinity mapping.",
     outcome:
-      "This is a sample brief, not a completed study. Replace this section with your actual findings, screenshots, and measured outcomes.",
-    reflection:
-      "How would the experience work with limited connectivity or for someone using a screen reader?",
+      "Case study in progress. Research findings and supporting evidence will be added.",
+    reflection: "How can streaming interfaces make decisions easier for users?",
   },
   {
-    slug: "independent-press",
-    title: "Independent Press",
-    discipline: "Visual identity / Front-end",
-    image: "/styles/punk.svg",
-    imageAlt: "DIY punk composition with cut-paper lettering",
-    summary: "An expressive digital home for a student-run publication.",
-    problem:
-      "A campus publication wants its visual voice to stand out while keeping long articles easy to read.",
-    process:
-      "Define a typographic hierarchy, build a responsive article template, and compare an expressive cover with a calm reading view.",
-    outcome:
-      "Sample concept only. Add your own implemented pages and explain the decisions you tested.",
-    reflection:
-      "Where does expression help the story, and where does it get in the reader’s way?",
-  },
-  {
-    slug: "everyday-objects",
-    title: "Everyday Objects",
-    discipline: "Creative coding / Design systems",
+    slug: "digital-closet",
+    title: "Digital Closet",
+    discipline: "UI/UX Design",
     image: "/styles/bauhaus.svg",
-    imageAlt: "Bauhaus-inspired red circle, blue square, and yellow triangle",
-    summary: "A small experiment in shape, rhythm, and reusable systems.",
-    problem:
-      "Can a limited set of geometric parts produce a flexible visual identity?",
+    imageAlt: "Illustrative graphic for Digital Closet",
+    summary: "A digital tool for organizing clothing.",
+    problem: "Users need a simple way to organize and browse their wardrobe.",
     process:
-      "Choose three shapes, two type sizes, and a restricted palette. Make a series of compositions, then turn repeated patterns into components.",
+      "Planned a digital closet with visual categories for tops, bottoms, and shoes.",
     outcome:
-      "Sample exercise. Document your experiments and include the code that generates or displays them.",
-    reflection: "Which constraints helped you create a more coherent system?",
+      "Project in progress. The initial visual layout has been developed.",
+    reflection: "How can visual organization improve the wardrobe experience?",
+  },
+  {
+    slug: "my-best-friends-closet",
+    title: "MyBestFriendsCloset",
+    discipline: "Product Design",
+    image: "/styles/punk.svg",
+    imageAlt: "Illustrative graphic for a fashion marketplace",
+    summary: "A concept for a fashion resale marketplace.",
+    problem:
+      "Secondhand shoppers need a convenient and trustworthy shopping experience.",
+    process:
+      "Developed a business concept involving consignment, styling, and clothing inspection.",
+    outcome:
+      "Business concept developed. Interface design and usability testing remain unfinished.",
+    reflection: "How can design build trust between buyers and sellers?",
   },
 ];

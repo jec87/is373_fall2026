@@ -22,11 +22,30 @@ export default function About() {
             always in progress.
           </h2>
           <p className="lead-small">{portfolio.intro}</p>
-          <h3>Make this introduction specific</h3>
+          <h3>My career direction</h3>
           <p>
-            Tell visitors what you are learning, which problems interest you,
-            and what you bring to a team. A short, honest story is more useful
-            than a list of superlatives.
+            My goal is to become a UX/UI designer. I am interested in user
+            research, interface design, accessibility, and creating digital
+            experiences that are easy to use.
+          </p>
+          <h3>Career research and design decisions</h3>
+          <p>
+            My Review 1 research on the CaseGuard UI/UX Designer position
+            emphasized wireframes, prototypes, user research, testing, and a
+            strong online portfolio.
+          </p>
+          <p>
+            This influenced my decision to use clear navigation, a project
+            gallery, and individual case studies that explain my design process
+            instead of only showing final visuals.
+          </p>
+          <p>
+            <a
+              className="text-link"
+              href="https://job-boards.greenhouse.io/caseguard/jobs/5362528008"
+            >
+              Employer posting from Review 1
+            </a>
           </p>
           <h3>Let’s connect</h3>
           {portfolio.email ? (
@@ -41,7 +60,7 @@ export default function About() {
           )}
           <p>
             <Link className="text-link" href="/work">
-              Explore the sample work ↗
+              Explore my work ↗
             </Link>
           </p>
         </div>

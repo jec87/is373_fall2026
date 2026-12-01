@@ -29,7 +29,7 @@ export default async function Project({
         ← All work
       </Link>
       <div className="page-intro">
-        <p className="eyebrow">SAMPLE BRIEF / {project.discipline}</p>
+        <p className="eyebrow">CASE STUDY IN PROGRESS / {project.discipline}</p>
         <h1>{project.title}</h1>
         <p className="intro-copy">{project.summary}</p>
       </div>
@@ -42,11 +42,10 @@ export default async function Project({
         priority
       />
       <div className="callout">
-        <strong>This is a teaching example.</strong>
+        <strong>Case study in progress.</strong>
         <p>
-          Replace this brief with your real work. Add your role, collaborators,
-          timeline, research, screenshots, and source or demo links. The cover
-          is an illustration, not a screenshot of a finished product.
+          Additional research evidence and project screenshots will be added.
+          The cover is an illustration, not a screenshot of the product.
         </p>
       </div>
       <div className="case-sections">
@@ -63,8 +62,8 @@ export default async function Project({
           </section>
         ))}
       </div>
-      <Link className="text-link" href="/studio">
-        Learn how to replace this project ↗
+      <Link className="text-link" href="/work">
+        Explore other projects ↗
       </Link>
     </div>
   );
