@@ -1,0 +1,7 @@
+Imported source: portfolio.txt
+Stored chunks: 5
+Chunk 1: Jiyeon Choi is an NJIT student pursuing a career in UX/UI design.
+Chunk 2: Digital Closet is an individual wardrobe application that allows users to organize clothing, upload images, and save outfits.
+Chunk 3: Digital Closet uses Flask, SQLite, account authentication, and visual clothing categories. The project achieved 33 passing tests and 94% test coverage.
+Chunk 4: Bench & Bolt is a group application designed to help repair shop staff receive and manage customer inquiries using Flask and SQLite.
+Chunk 5: The portfolio currently features Digital Closet and Bench & Bolt. Jiyeon focuses on usability, visual design, and user-centered application development.

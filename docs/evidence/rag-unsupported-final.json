@@ -1,0 +1,8 @@
+{
+  "question": "What was the exact budget for Digital Closet?",
+  "source": "portfolio.txt",
+  "chunk_id": "portfolio-2",
+  "retrieved_passage": "Digital Closet is an individual wardrobe application that allows users to organize clothing, upload images, and save outfits.",
+  "answer": "The source does not provide enough information.",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+}

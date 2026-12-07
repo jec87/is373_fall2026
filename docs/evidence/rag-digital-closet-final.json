@@ -1,0 +1,8 @@
+{
+  "question": "What features does Digital Closet have?",
+  "source": "portfolio.txt",
+  "chunk_id": "portfolio-2",
+  "retrieved_passage": "Digital Closet is an individual wardrobe application that allows users to organize clothing, upload images, and save outfits.",
+  "answer": "Digital Closet is an individual wardrobe application that allows users to organize clothing, upload images, and save outfits.",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+}

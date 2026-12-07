@@ -1,0 +1,8 @@
+{
+  "question": "What is Bench and Bolt?",
+  "source": "portfolio.txt",
+  "chunk_id": "portfolio-4",
+  "retrieved_passage": "Bench & Bolt is a group application designed to help repair shop staff receive and manage customer inquiries using Flask and SQLite.",
+  "answer": "Bench and Bolt is a group application designed to help repair shop staff receive and manage customer inquiries using Flask and SQLite.",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+}
