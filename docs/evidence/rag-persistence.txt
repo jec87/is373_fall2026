@@ -1,0 +1,3 @@
+Stored chunks: 5
+Chunk IDs: ['portfolio-1', 'portfolio-2', 'portfolio-3', 'portfolio-4', 'portfolio-5']
+PASS: Stored data persists across Python processes.

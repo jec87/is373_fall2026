@@ -1,0 +1,8 @@
+{
+  "question": "What was the exact budget for the Digital Closet project?",
+  "source": "portfolio.txt",
+  "chunk_id": "portfolio-3",
+  "retrieved_passage": "The Digital Closet project explores how users can organize clothing digitally. The initial design includes categories for tops, bottoms, and shoes.",
+  "answer": "The Digital Closet project aims to create a digital closet for users to organize their clothing. The project's budget is $10,000.",
+  "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+}
