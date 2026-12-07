@@ -11,15 +11,36 @@ export const projects = [
   {
     slug: "digital-closet",
     title: "Digital Closet",
-    discipline: "UI/UX Design",
+    discipline: "Individual / UX/UI Design",
     image: "/styles/bauhaus.svg",
     imageAlt: "Illustrative graphic for Digital Closet",
-    summary: "A digital tool for organizing clothing.",
-    problem: "Users need a simple way to organize and browse their wardrobe.",
+    summary: "A digital wardrobe application for organizing clothing and saving outfits.",
+    problem: "Users need a simple way to organize their wardrobe and plan outfits.",
     process:
-      "Planned a digital closet with visual categories for tops, bottoms, and shoes.",
+      "Designed visual clothing categories and implemented image uploads, account features, outfit history, and wardrobe organization. Improved the application using peer feedback.",
     outcome:
-      "Project in progress. The initial visual layout has been developed.",
-    reflection: "How can visual organization improve the wardrobe experience?",
+      "Built a working Flask application with 33 passing tests and 94% test coverage.",
+    reflection:
+      "This project helped me understand how visual organization, usability, and secure account features contribute to the user experience.",
+    repository: "https://github.com/jec87/is218-digital-closet",
+    evidence: "https://github.com/jec87/is218-digital-closet#integrated-build",
+  },
+  {
+    slug: "bench-and-bolt",
+    title: "Bench & Bolt",
+    discipline: "Group / Application Development",
+    image: "/styles/swiss.svg",
+    imageAlt: "Illustrative graphic for Bench and Bolt",
+    summary: "A repair inquiry and request management application.",
+    problem:
+      "Repair shop staff need an organized way to receive and track customer inquiries.",
+    process:
+      "Our team developed a staff intake workflow using Flask and SQLite, with user stories and request status tracking.",
+    outcome:
+      "The application supports repair inquiries and allows staff to track request statuses.",
+    reflection:
+      "This project demonstrates how collaborative development can address practical business and user needs.",
+    repository: "https://github.com/jec87/is218-bench-and-bolt",
+    evidence: "https://github.com/jec87/is218-bench-and-bolt",
   },
 ];

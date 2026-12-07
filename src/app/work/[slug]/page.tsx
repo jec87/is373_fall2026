@@ -29,7 +29,7 @@ export default async function Project({
         ← All work
       </Link>
       <div className="page-intro">
-        <p className="eyebrow">CASE STUDY IN PROGRESS / {project.discipline}</p>
+        <p className="eyebrow">CASE STUDY / {project.discipline}</p>
         <h1>{project.title}</h1>
         <p className="intro-copy">{project.summary}</p>
       </div>
@@ -42,9 +42,9 @@ export default async function Project({
         priority
       />
       <div className="callout">
-        <strong>Case study in progress.</strong>
+        <strong>Project overview</strong>
         <p>
-          Additional research evidence and project screenshots will be added.
+          Project code and supporting evidence are linked below.
           The cover is an illustration, not a screenshot of the product.
         </p>
       </div>
@@ -62,6 +62,18 @@ export default async function Project({
           </section>
         ))}
       </div>
+      <section className="callout">
+        <h2>Project links</h2>
+        <p><a className="text-link" href={project.repository}>View GitHub repository</a></p>
+        <p><a className="text-link" href={project.evidence}>View project evidence</a></p>
+        <p><a className="text-link" href="mailto:jec87@njit.edu">Contact me</a></p>
+      </section>
+      <section className="callout">
+        <h2>Project links</h2>
+        <p><a className="text-link" href={project.repository}>View GitHub repository</a></p>
+        <p><a className="text-link" href={project.evidence}>View project evidence</a></p>
+        <p><a className="text-link" href="mailto:jec87@njit.edu">Contact me</a></p>
+      </section>
       <Link className="text-link" href="/work">
         Explore other projects ↗
       </Link>

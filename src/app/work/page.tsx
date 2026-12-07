@@ -25,7 +25,7 @@ export default function Work() {
               height={560}
             />
             <div>
-              <p className="eyebrow">0{i + 1} / IN PROGRESS</p>
+              <p className="eyebrow">0{i + 1} / CASE STUDY</p>
               <h2>{project.title}</h2>
               <p>{project.summary}</p>
               <p className="small-note">{project.discipline}</p>

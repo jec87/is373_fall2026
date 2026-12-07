@@ -5,6 +5,8 @@ const routes = [
   "/about",
   "/work",
   "/work/digital-closet",
+  "/work/bench-and-bolt",
+  "/work/bench-and-bolt",
   "/learn",
   "/learn/design-styles",
   "/learn/persuasion",
