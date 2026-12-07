@@ -44,8 +44,8 @@ export default async function Project({
       <div className="callout">
         <strong>Project overview</strong>
         <p>
-          Project code and supporting evidence are linked below.
-          The cover is an illustration, not a screenshot of the product.
+          Project code and supporting evidence are linked below. The cover is an
+          illustration, not a screenshot of the product.
         </p>
       </div>
       <div className="case-sections">
@@ -64,15 +64,39 @@ export default async function Project({
       </div>
       <section className="callout">
         <h2>Project links</h2>
-        <p><a className="text-link" href={project.repository}>View GitHub repository</a></p>
-        <p><a className="text-link" href={project.evidence}>View project evidence</a></p>
-        <p><a className="text-link" href="mailto:jec87@njit.edu">Contact me</a></p>
+        <p>
+          <a className="text-link" href={project.repository}>
+            View GitHub repository
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href={project.evidence}>
+            View project evidence
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href="mailto:jec87@njit.edu">
+            Contact me
+          </a>
+        </p>
       </section>
       <section className="callout">
         <h2>Project links</h2>
-        <p><a className="text-link" href={project.repository}>View GitHub repository</a></p>
-        <p><a className="text-link" href={project.evidence}>View project evidence</a></p>
-        <p><a className="text-link" href="mailto:jec87@njit.edu">Contact me</a></p>
+        <p>
+          <a className="text-link" href={project.repository}>
+            View GitHub repository
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href={project.evidence}>
+            View project evidence
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href="mailto:jec87@njit.edu">
+            Contact me
+          </a>
+        </p>
       </section>
       <Link className="text-link" href="/work">
         Explore other projects ↗

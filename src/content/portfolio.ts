@@ -14,8 +14,10 @@ export const projects = [
     discipline: "Individual / UX/UI Design",
     image: "/styles/bauhaus.svg",
     imageAlt: "Illustrative graphic for Digital Closet",
-    summary: "A digital wardrobe application for organizing clothing and saving outfits.",
-    problem: "Users need a simple way to organize their wardrobe and plan outfits.",
+    summary:
+      "A digital wardrobe application for organizing clothing and saving outfits.",
+    problem:
+      "Users need a simple way to organize their wardrobe and plan outfits.",
     process:
       "Designed visual clothing categories and implemented image uploads, account features, outfit history, and wardrobe organization. Improved the application using peer feedback.",
     outcome:
