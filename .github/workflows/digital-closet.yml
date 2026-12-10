@@ -44,6 +44,33 @@ jobs:
           chmod 600 ~/.ssh/deploy_key
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
+      - name: Configure OpenAI assistant key when provided
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          if [ -n "$OPENAI_API_KEY" ]; then
+            # Encode the fixed program, keeping the key on standard input.
+            program=$(python3 - <<'PYTHON'
+          import base64
+          script = """import os, pathlib, sys, tempfile
+          key = sys.stdin.read().strip()
+          if not key or any(c.isspace() for c in key):
+              raise SystemExit('Invalid OpenAI key format')
+          root = pathlib.Path('/opt/is218-digital-closet')
+          root.mkdir(mode=0o700, parents=True, exist_ok=True)
+          fd, temporary = tempfile.mkstemp(dir=root)
+          with os.fdopen(fd, 'w') as stream:
+              stream.write('OPENAI_API_KEY=' + key + chr(10))
+          os.replace(temporary, root / 'openai.env')
+          """
+          print(base64.b64encode(script.encode()).decode())
+          PYTHON
+            )
+            printf '%s' "$OPENAI_API_KEY" | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
+              "sudo -n python3 -c \"import base64; exec(base64.b64decode('$program'))\""
+          fi
       - name: Deploy full app with persistent storage
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
@@ -62,10 +89,13 @@ jobs:
               target.write('SECRET_KEY=' + secrets.token_hex(32) + '\n')
           PY
           fi
+          if ! sudo -n test -f /opt/is218-digital-closet/openai.env; then
+            sudo -n install -m 600 /dev/null /opt/is218-digital-closet/openai.env
+          fi
           sudo -n docker volume create digital-closet-data >/dev/null
           sudo -n docker rm -f digital-closet-candidate 2>/dev/null || true
           sudo -n docker run -d --name digital-closet-candidate --network hosting-web \
-            --env-file /opt/is218-digital-closet/app.env \
+            --env-file /opt/is218-digital-closet/app.env --env-file /opt/is218-digital-closet/openai.env \
             -v digital-closet-data:/app/instance "$IMAGE"
           candidate_ok=false
           for attempt in $(seq 1 30); do
@@ -95,7 +125,7 @@ jobs:
           }
           trap rollback ERR
           sudo -n docker run -d --name digital-closet --restart unless-stopped \
-            --network hosting-web --env-file /opt/is218-digital-closet/app.env \
+            --network hosting-web --env-file /opt/is218-digital-closet/app.env --env-file /opt/is218-digital-closet/openai.env \
             -v digital-closet-data:/app/instance \
             --label 'traefik.enable=true' \
             --label 'traefik.docker.network=hosting-web' \

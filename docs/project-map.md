@@ -58,3 +58,11 @@ at `/digital-closet/` using the existing hosting SSH secrets and Traefik network
 It tests the app, builds a separate image tag, preserves SQLite in a Docker
 volume, retains the session secret, and checks HTTPS before removing the previous
 container. Run the workflow manually to deploy later IS218 repository updates.
+
+### OpenAI outfit assistant
+
+Set `OPENAI_API_KEY` in this repository's Actions secrets, then run **Deploy full
+Digital Closet**. The workflow installs a provided key atomically in
+`/opt/is218-digital-closet/openai.env` and injects that env file into the app.
+An omitted secret preserves any server key already configured. The Flask
+repository implements photo discovery and the private wardrobe assistant.
