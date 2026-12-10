@@ -138,7 +138,8 @@ jobs:
             "$IMAGE"
           live_ok=false
           for attempt in $(seq 1 30); do
-            if curl -fsS https://jiyeonchoi.xyz/digital-closet/login >/dev/null; then
+            if curl -fsS https://jiyeonchoi.xyz/digital-closet/login >/dev/null && \
+               curl -fsS https://jiyeonchoi.xyz/digital-closet/static/wardrobe.js >/dev/null; then
               live_ok=true
               break
             fi
