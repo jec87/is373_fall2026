@@ -50,3 +50,11 @@ Next bounded task:
 ```
 
 Do not put credentials, private student records, or unnecessary personal details in a handoff. Keep the handoff factual and distinguish project state from suggestions.
+
+## Digital Closet hosting
+
+`.github/workflows/digital-closet.yml` deploys the actual IS218 Flask repository
+at `/digital-closet/` using the existing hosting SSH secrets and Traefik network.
+It tests the app, builds a separate image tag, preserves SQLite in a Docker
+volume, retains the session secret, and checks HTTPS before removing the previous
+container. Run the workflow manually to deploy later IS218 repository updates.

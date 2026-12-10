@@ -1,0 +1,123 @@
+name: Deploy full Digital Closet
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/digital-closet.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  packages: write
+concurrency:
+  group: digital-closet-production
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: jec87/is218-digital-closet
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Test the actual application
+        run: |
+          pip install -r requirements.txt
+          python -m pytest -q
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build and publish app
+        run: |
+          docker build -t ghcr.io/jec87/is373_fall2026:closet-${{ github.sha }} .
+          docker push ghcr.io/jec87/is373_fall2026:closet-${{ github.sha }}
+      - name: Configure server connection
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          chmod 600 ~/.ssh/known_hosts
+      - name: Deploy full app with persistent storage
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          IMAGE: ghcr.io/jec87/is373_fall2026:closet-${{ github.sha }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" "IMAGE='$IMAGE' bash -se" <<'REMOTE'
+          set -euo pipefail
+          sudo -n docker pull "$IMAGE"
+          sudo -n install -d -m 700 /opt/is218-digital-closet
+          if ! sudo -n test -f /opt/is218-digital-closet/app.env; then
+            sudo -n python3 - <<'PY'
+          import os, secrets
+          fd = os.open('/opt/is218-digital-closet/app.env', os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+          with os.fdopen(fd, 'w') as target:
+              target.write('SECRET_KEY=' + secrets.token_hex(32) + '\n')
+          PY
+          fi
+          sudo -n docker volume create digital-closet-data >/dev/null
+          sudo -n docker rm -f digital-closet-candidate 2>/dev/null || true
+          sudo -n docker run -d --name digital-closet-candidate --network hosting-web \
+            --env-file /opt/is218-digital-closet/app.env \
+            -v digital-closet-data:/app/instance "$IMAGE"
+          candidate_ok=false
+          for attempt in $(seq 1 30); do
+            if sudo -n docker exec digital-closet-candidate python -c "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8000/digital-closet/login').status == 200"; then
+              candidate_ok=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$candidate_ok" != true ]; then
+            sudo -n docker logs digital-closet-candidate --tail 40
+            sudo -n docker rm -f digital-closet-candidate
+            exit 1
+          fi
+          sudo -n docker rm -f digital-closet-candidate
+          # Preserve the previous container until the replacement passes its HTTPS check.
+          if sudo -n docker inspect digital-closet >/dev/null 2>&1; then
+            sudo -n docker stop digital-closet
+            sudo -n docker rename digital-closet digital-closet-previous
+          fi
+          rollback() {
+            sudo -n docker rm -f digital-closet 2>/dev/null || true
+            if sudo -n docker inspect digital-closet-previous >/dev/null 2>&1; then
+              sudo -n docker rename digital-closet-previous digital-closet
+              sudo -n docker start digital-closet
+            fi
+          }
+          trap rollback ERR
+          sudo -n docker run -d --name digital-closet --restart unless-stopped \
+            --network hosting-web --env-file /opt/is218-digital-closet/app.env \
+            -v digital-closet-data:/app/instance \
+            --label 'traefik.enable=true' \
+            --label 'traefik.docker.network=hosting-web' \
+            --label 'traefik.http.routers.digital-closet.rule=Host(`jiyeonchoi.xyz`) && (Path(`/digital-closet`) || PathPrefix(`/digital-closet/`))' \
+            --label 'traefik.http.routers.digital-closet.priority=100' \
+            --label 'traefik.http.routers.digital-closet.entrypoints=websecure' \
+            --label 'traefik.http.routers.digital-closet.tls=true' \
+            --label 'traefik.http.routers.digital-closet.tls.certresolver=letsencrypt' \
+            --label 'traefik.http.services.digital-closet.loadbalancer.server.port=8000' \
+            "$IMAGE"
+          live_ok=false
+          for attempt in $(seq 1 30); do
+            if curl -fsS https://jiyeonchoi.xyz/digital-closet/login >/dev/null; then
+              live_ok=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$live_ok" != true ]; then
+            rollback
+            exit 1
+          fi
+          trap - ERR
+          sudo -n docker rm digital-closet-previous 2>/dev/null || true
+          REMOTE
