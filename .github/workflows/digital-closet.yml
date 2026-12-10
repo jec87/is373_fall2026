@@ -139,7 +139,9 @@ jobs:
           live_ok=false
           for attempt in $(seq 1 30); do
             if curl -fsS https://jiyeonchoi.xyz/digital-closet/login >/dev/null && \
-               curl -fsS https://jiyeonchoi.xyz/digital-closet/static/wardrobe.js >/dev/null; then
+               curl -fsS https://jiyeonchoi.xyz/digital-closet/static/wardrobe.js >/dev/null && \
+               curl -fsS https://jiyeonchoi.xyz/digital-closet/static/chat-widget.js >/dev/null && \
+               curl -fsSL https://jiyeonchoi.xyz/digital-closet/discover/everyday >/dev/null; then
               live_ok=true
               break
             fi
