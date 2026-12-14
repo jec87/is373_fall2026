@@ -74,28 +74,47 @@ export default function Home() {
 
         <div className="project-grid">
           {projects.map((project, i) => (
-            <Link
-              className="project-card"
-              href={`/work/${project.slug}`}
-              key={project.slug}
-            >
-              <div className="project-image">
-                <Image
-                  src={project.image}
-                  alt={project.imageAlt}
-                  width={800}
-                  height={560}
-                />
-              </div>
+            <article key={project.slug} style={{ minWidth: 0 }}>
+              <Link
+                className="project-card"
+                href={`/work/${project.slug}`}
+              >
+                <div className="project-image">
+                  <Image
+                    src={project.image}
+                    alt={project.imageAlt}
+                    width={800}
+                    height={560}
+                  />
+                </div>
 
-              <div className="project-meta">
-                <span>0{i + 1} / CASE STUDY</span>
-                <span aria-hidden="true">↗</span>
-              </div>
+                <div className="project-meta">
+                  <span>0{i + 1} / CASE STUDY</span>
+                  <span aria-hidden="true">↗</span>
+                </div>
 
-              <h3>{project.title}</h3>
-              <p>{project.discipline}</p>
-            </Link>
+                <h3>{project.title}</h3>
+                <p>{project.discipline}</p>
+              </Link>
+              <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "0.5rem 1.3rem", marginTop: "1rem" }}>
+                <Link
+                  className="text-link"
+                  href={project.demo}
+                  aria-label={`Try the demo for ${project.title}`}
+                  style={{ display: "inline-flex", alignItems: "center", minHeight: 44, border: "2px solid currentColor", padding: "0.45rem 0.9rem", textDecoration: "none" }}
+                >
+                  Try the demo <span aria-hidden="true">&nbsp;↗</span>
+                </Link>
+                <Link
+                  className="text-link"
+                  href={`/work/${project.slug}`}
+                  aria-label={`Read the case study for ${project.title}`}
+                  style={{ display: "inline-flex", alignItems: "center", minHeight: 44 }}
+                >
+                  Read the case study <span aria-hidden="true">&nbsp;→</span>
+                </Link>
+              </div>
+            </article>
           ))}
         </div>
       </section>
