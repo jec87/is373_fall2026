@@ -1,76 +1,89 @@
+import { Arrow } from "@/components/arrow";
 import Link from "next/link";
 import { repo } from "@/content/portfolio";
-
-export const metadata = { title: "Portfolio and RAG | IS373" };
+import s from "../portfolio.module.css";
+export const metadata = { title: "Individual project articles" };
 export default function IndividualFinal() {
   return (
-    <div className="section-pad">
-      <div className="page-intro">
-        <p className="eyebrow">JIYEON CHOI / IS373</p>
-        <h1>Designing for verification</h1>
-        <p className="intro-copy">
-          A hiring manager needs evidence of my work. A reader needs evidence
-          behind an answer. These two projects explore how to make both easier
-          to find.
-        </p>
-      </div>
-      <div className="case-sections">
-        <section>
-          <p className="eyebrow">01 / UX/UI DESIGN</p>
-          <h2>
-            <Link href="/portfolio-design">
-              Portfolio and career research ↗
-            </Link>
-          </h2>
-          <p>How I made my role visible across individual and team work.</p>
-          <p>
-            <Link className="text-link" href="/">
-              Visit portfolio
-            </Link>
-          </p>
-          <p>
-            <a className="text-link" href={repo}>
-              Portfolio code
-            </a>
-          </p>
-        </section>
-        <section>
-          <p className="eyebrow">02 / AI APPLICATION</p>
-          <h2>
-            <Link href="/work/portfolio-assistant">
-              RAG app and technical research ↗
-            </Link>
-          </h2>
-          <p>
-            A study-break finder with guided choices, filtered retrieval and
-            source-linked results.
-          </p>
-          <p>
-            <Link className="text-link" href="/reset">
-              Find a study break
-            </Link>
-          </p>
-          <p>
-            <a className="text-link" href={repo + "/tree/main/rag"}>
-              RAG code
-            </a>
-          </p>
-        </section>
-      </div>
-      <div className="callout">
+    <div className={s.page}>
+      <header className={s.pageIntro}>
+        <p className={s.micro}>IS373 / INDIVIDUAL FINAL</p>
+        <h1>
+          The work and
+          <br />
+          the thinking behind it.
+        </h1>
         <p>
-          <Link className="text-link" href="/work/source-desk">
-            Team case study · Source Desk ↗
+          Two individual articles covering my portfolio design and the Reset RAG
+          app.
+        </p>
+      </header>
+      <div className={s.projects}>
+        <section className={s.evidence}>
+          <p className={s.micro}>01 / PORTFOLIO &amp; CAREER RESEARCH</p>
+          <h2 style={{ fontSize: 34, marginTop: 18 }}>
+            Designing a clearer portfolio.
+          </h2>
+          <p>
+            My target reader, employer research and the decisions behind this
+            website.
+          </p>
+          <div className={s.projectLinks}>
+            <Link href="/portfolio-design" className={s.primary}>
+              Read the article →
+            </Link>
+            <Link href="/" className={s.textLink}>
+              Visit portfolio <Arrow />
+            </Link>
+          </div>
+        </section>
+        <section className={s.evidence}>
+          <p className={s.micro}>02 / RAG &amp; TECHNICAL RESEARCH</p>
+          <h2 style={{ fontSize: 34, marginTop: 18 }}>
+            Reset · Study Break Finder
+          </h2>
+          <p>
+            A guided recommendation flow with filtered retrieval and
+            source-linked receipts.
+          </p>
+          <div className={s.projectLinks}>
+            <Link href="/work/portfolio-assistant" className={s.primary}>
+              Read the article →
+            </Link>
+            <Link href="/reset" className={s.textLink}>
+              Try Reset <Arrow />
+            </Link>
+          </div>
+        </section>
+      </div>
+      <section className={s.evidence}>
+        <h2>Supporting work</h2>
+        <div className={s.evidenceLinks}>
+          <Link className={s.textLink} href="/work/source-desk">
+            Source Desk · Team case study <Arrow />
           </Link>
-        </p>
-        <p>
+          <a className={s.textLink} href={repo}>
+            Repository <Arrow />
+          </a>
           <a
-            className="text-link"
+            className={s.textLink}
             href={repo + "/blob/main/docs/review-4-individual.md"}
           >
-            Individual review record ↗
+            Individual review record <Arrow />
           </a>
-        </p>
+          <a
+            className={s.textLink}
+            href={repo + "/blob/main/docs/reset-release.md"}
+          >
+            Reset evaluation <Arrow />
+          </a>
+        </div>
+      </section>
+      <div className={s.contact}>
+        <h2>Explore the result.</h2>
+        <Link className={s.primary} href="/work">
+          View selected work <Arrow />
+        </Link>
       </div>
     </div>
   );

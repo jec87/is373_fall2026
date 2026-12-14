@@ -554,7 +554,7 @@ export default function Reset() {
       </div>
       <div className={s.links}>
         <Link href="/reset/sources">The activity catalog</Link>
-        <Link href="/rag">Original portfolio assistant</Link>
+        <Link href="/work/portfolio-assistant">About this project</Link>
         <span>Original demo suggestions, not verified local listings.</span>
       </div>
     </div>

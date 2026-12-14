@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+<rect width="1200" height="900" fill="#e8e9df"/><g font-family="Arial,sans-serif" fill="#29372e">
+<text x="70" y="78" font-size="19" letter-spacing="3">SOURCE DESK</text><text x="1130" y="78" text-anchor="end" font-size="14" letter-spacing="2">WORKFLOW ILLUSTRATION</text>
+<rect x="60" y="120" width="1080" height="710" rx="16" fill="#fbfcf6" stroke="#a2ada1" stroke-width="2"/>
+<path d="M60 200H1140" stroke="#d1d8cb" stroke-width="2"/>
+<circle cx="94" cy="160" r="5" fill="#87a08b"/><text x="113" y="166" font-size="17">An editor makes the final call.</text><text x="1100" y="167" text-anchor="end" font-size="15">DRAFT REVIEW</text>
+<rect x="90" y="235" width="600" height="535" rx="10" fill="#f1f4e9"/>
+<text x="120" y="283" font-size="14" letter-spacing="2">01 / ORIGINAL SOURCE</text>
+<text x="120" y="338" font-size="29" font-weight="bold">Human approval before publication.</text>
+<path d="M120 373H645M120 395H595" stroke="#c4cebb" stroke-width="9"/>
+<path d="M120 439H650" stroke="#e5d69d" stroke-width="30"/>
+<text x="126" y="446" font-size="20">Open the original passage to verify the claim.</text>
+<path d="M120 479H620M120 501H555" stroke="#c4cebb" stroke-width="9"/>
+<path d="M120 548H660" stroke="#c4cebb"/>
+<text x="120" y="591" font-size="14" letter-spacing="2">02 / CITED DRAFT</text>
+<text x="120" y="638" font-size="26" font-weight="bold">Ready for a source check.</text>
+<text x="120" y="682" font-size="19">Draft claims link back to the imported records.</text>
+<text x="120" y="729" font-size="17" text-decoration="underline">Follow the source ↗</text>
+<rect x="725" y="235" width="385" height="535" rx="10" fill="#fff" stroke="#d1d8cb"/>
+<text x="755" y="283" font-size="14" letter-spacing="2">03 / EDITOR DECISION</text>
+<text x="755" y="342" font-size="34" font-weight="bold">Review.</text><text x="755" y="383" font-size="34" font-weight="bold">Explain.</text><text x="755" y="424" font-size="34" font-weight="bold">Decide.</text>
+<text x="755" y="485" font-size="19">Keep the reason with the draft.</text>
+<rect x="755" y="533" width="325" height="69" rx="8" fill="#35513d"/><text x="917" y="575" font-size="21" fill="#fff" text-anchor="middle">Approve →</text>
+<rect x="755" y="622" width="325" height="69" rx="8" stroke="#a2ada1" fill="#fbfcf6"/><text x="917" y="664" font-size="21" text-anchor="middle">Return for revision</text>
+<text x="755" y="737" font-size="14" fill="#667361">A source check comes before publication.</text></g></svg>

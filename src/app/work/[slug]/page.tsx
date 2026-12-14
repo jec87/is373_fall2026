@@ -1,7 +1,9 @@
+import { Arrow } from "@/components/arrow";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/portfolio";
+import s from "@/app/portfolio.module.css";
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
@@ -21,78 +23,114 @@ export default async function Project({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const project = projects.find((p) => p.slug === slug);
-  if (!project) notFound();
+  const p = projects.find((p) => p.slug === slug);
+  if (!p) notFound();
+  const reset = p.slug === "portfolio-assistant";
+  const next = projects.find((item) => item.slug !== p.slug)!;
   return (
-    <div className="section-pad">
-      <Link className="text-link" href="/work">
-        ← All work
-      </Link>
-      <div className="page-intro">
-        <p className="eyebrow">CASE STUDY / {project.discipline}</p>
-        <h1>{project.title}</h1>
-        <p className="intro-copy">{project.summary}</p>
+    <div className={s.page}>
+      <div style={{ paddingTop: 30, paddingBottom: 35 }}>
+        <Link className={s.textLink} href="/work">
+          ← Selected work
+        </Link>
       </div>
-      <section className="callout">
-        <h2>My contribution</h2>
-        <p>{project.contribution}</p>
-        <div className="button-row">
-          <Link className="text-link" href={project.demo}>
-            Try the project ↗
-          </Link>
-          <a className="text-link" href={project.repository}>
-            View code ↗
-          </a>
+      <header className={s.caseHero}>
+        <div>
+          <p className={s.micro}>
+            {reset
+              ? "INTERACTION DESIGN / RETRIEVAL"
+              : "CONTENT DESIGN / HUMAN REVIEW"}
+          </p>
+          <h1>{reset ? "Reset" : "Source Desk"}</h1>
+          <p>
+            {reset
+              ? "A study-break finder for the space between sessions."
+              : "A cited draft is a starting point. An editor decides what gets published."}
+          </p>
         </div>
-      </section>
-      <Image
-        className="case-cover"
-        src={project.image}
-        alt={project.imageAlt}
-        width={800}
-        height={560}
-        priority
-      />
-      <div className="case-sections">
+        <div className={s.caseDetails}>
+          <dl>
+            <div>
+              <dt>Project</dt>
+              <dd>IS373 · {reset ? "Individual" : "Team"}</dd>
+            </div>
+            <div>
+              <dt>Focus</dt>
+              <dd>
+                {reset
+                  ? "Guided choice & retrieval"
+                  : "Source trace & citation checks"}
+              </dd>
+            </div>
+            <div>
+              <dt>Year</dt>
+              <dd>2026</dd>
+            </div>
+          </dl>
+          <p>{p.contribution}</p>
+          <div className={s.projectLinks}>
+            <a href={p.demo} className={s.primary}>
+              Try the demo <Arrow />
+            </a>
+            <a href={p.repository} className={s.textLink}>
+              View code <Arrow />
+            </a>
+          </div>
+        </div>
+      </header>
+      <div className={s.cover}>
+        <Image
+          src={p.image}
+          alt={p.imageAlt}
+          width={1200}
+          height={880}
+          priority
+        />
+      </div>
+      <p className={s.caption}>
+        {reset
+          ? "Reset’s guided interface. Activities come from an original demo catalog."
+          : "Workflow illustration showing a cited draft passing through an editor’s approval or return decision."}
+      </p>
+      <div className={s.article}>
         {[
-          ["01", "The question", project.problem],
-          ["02", "The process", project.process],
-          ["03", "The outcome", project.outcome],
-          ["04", "The reflection", project.reflection],
+          ["01", "The problem", p.problem],
+          ["02", "My approach", p.process],
+          ["03", "What changed", p.outcome],
+          ["04", "What I learned", p.reflection],
         ].map(([n, title, copy]) => (
           <section key={n}>
-            <p className="eyebrow">{n}</p>
-            <h2>{title}</h2>
+            <h2>
+              <span>{n}</span>
+              {title}
+            </h2>
             <p>{copy}</p>
           </section>
         ))}
       </div>
-      <section className="callout">
-        <h2>Sources and checks</h2>
-        <p>
-          <a className="text-link" href={project.source}>
-            Read the source ↗
+      <section className={s.evidence}>
+        <h2>Follow the work</h2>
+        <div className={s.evidenceLinks}>
+          <a className={s.textLink} href={p.source}>
+            Source material <Arrow />
           </a>
-        </p>
-        <p>
-          <a className="text-link" href={project.evidence}>
-            View recorded checks ↗
+          <a className={s.textLink} href={p.evidence}>
+            Checks &amp; results <Arrow />
           </a>
-        </p>
-        <p>
-          <a className="text-link" href={project.record}>
-            Read the project record ↗
+          <a className={s.textLink} href={p.record}>
+            Project record <Arrow />
           </a>
-        </p>
-        <p>
-          <Link className="text-link" href="/individual-final">
-            Portfolio and RAG articles ↗
-          </Link>
-        </p>
+        </div>
       </section>
-      <Link className="text-link" href="/work">
-        Explore other projects ↗
-      </Link>
+      <div className={s.next}>
+        <div>
+          <p className={s.micro}>NEXT PROJECT</p>
+          <h2>{reset ? "Source Desk" : "Reset"}</h2>
+        </div>
+        <Link href={"/work/" + next.slug} className={s.secondary}>
+          Read case study →
+        </Link>
+      </div>
     </div>
   );
 }

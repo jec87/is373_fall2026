@@ -74,3 +74,12 @@ Source cards live in rag/reset/activities.json with a matching static catalog
 in src/content/reset-activities.json. The original portfolio assistant remains
 at /rag. /api/reset invokes rag/reset/recommend.py. The existing importer also
 imports the separate reset Chroma collection. See reset-release.md for checks.
+
+## Personal portfolio presentation
+
+The homepage, About, Work, case studies and individual-final pages share
+src/app/portfolio.module.css. src/components/project-grid.tsx renders the
+project cards. The header has four primary links; the footer retains the
+theme selector and project evidence. /rag redirects to /reset. Source files
+for the historical assistant remain in the repository. See
+portfolio-refresh.md for the design rationale and verification.

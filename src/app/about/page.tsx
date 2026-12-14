@@ -1,69 +1,78 @@
-import { portfolio } from "@/content/portfolio";
-import { PageIntro } from "@/components/page-intro";
+import { Arrow } from "@/components/arrow";
 import Link from "next/link";
+import s from "../portfolio.module.css";
 export const metadata = { title: "About" };
 export default function About() {
   return (
-    <div className="section-pad">
-      <PageIntro
-        number="PORTFOLIO / ABOUT"
-        title={`Hello. I’m ${portfolio.name}.`}
-      >
-        <p>{portfolio.role}</p>
-      </PageIntro>
-      <div className="about-grid">
-        <div className="about-monogram" aria-hidden="true">
-          YOU<span>IN THE MAKING ↗</span>
+    <div className={s.page}>
+      <header className={s.pageIntro}>
+        <p className={s.micro}>ABOUT / JIYEON CHOI</p>
+        <h1>
+          Curiosity is where
+          <br />I start.
+        </h1>
+      </header>
+      <div className={s.bio}>
+        <div>
+          <p>
+            I’m an NJIT student pursuing a career in UX/UI design. I’m
+            interested in how a small interface decision can make someone’s next
+            step easier.
+          </p>
+          <p>
+            In Reset, that means helping a student choose a break that fits
+            their time and energy. In Source Desk, it means helping an editor
+            trace a claim before publishing it.
+          </p>
+          <p>
+            I use AI to help build and explore ideas, then check the work
+            against sources, tests, and feedback.
+          </p>
+          <Link className={s.textLink} style={{ marginTop: 18 }} href="/work">
+            Explore my projects →
+          </Link>
+        </div>
+        <aside className={s.bioCard}>
+          <h2>What I’m exploring</h2>
+          <ul>
+            <li>Interaction design and clear user flows</li>
+            <li>Source transparency in AI interfaces</li>
+            <li>Usability testing and accessible controls</li>
+            <li>Turning research into a working prototype</li>
+          </ul>
+        </aside>
+      </div>
+      <section id="resume" className={s.resume}>
+        <div>
+          <p className={s.micro}>EDUCATION &amp; EXPERIENCE</p>
+          <h2 style={{ marginTop: 18 }}>My résumé</h2>
+          <a className={s.primary} href="/resume.docx" download>
+            Download résumé <Arrow />
+          </a>
         </div>
         <div>
-          <h2>
-            A point of view,
-            <br />
-            always in progress.
-          </h2>
-          <p className="lead-small">{portfolio.intro}</p>
-          <h3>My career direction</h3>
           <p>
-            My goal is to become a UX/UI designer. I am interested in user
-            research, interface design, accessibility, and creating digital
-            experiences that are easy to use.
-          </p>
-          <h3>Career research and design decisions</h3>
-          <p>
-            My Review 1 research on the CaseGuard UI/UX Designer position
-            emphasized wireframes, prototypes, user research, testing, and a
-            strong online portfolio.
-          </p>
-          <p>
-            This influenced my decision to use clear navigation, a project
-            gallery, and individual case studies that explain my design process
-            instead of only showing final visuals.
+            My résumé includes my NJIT education and experience in
+            customer-facing roles.
           </p>
           <p>
             <a
-              className="text-link"
-              href="https://job-boards.greenhouse.io/caseguard/jobs/5362528008"
+              className={s.textLink}
+              href="https://www.linkedin.com/in/jiyeon-choi-19298b31b/"
             >
-              Employer posting from Review 1
+              Find me on LinkedIn <Arrow />
             </a>
           </p>
-          <h3>Let’s connect</h3>
-          {portfolio.email ? (
-            <a className="text-link" href={`mailto:${portfolio.email}`}>
-              {portfolio.email} ↗
-            </a>
-          ) : (
-            <p>
-              Add your email in <code>src/content/portfolio.ts</code> to enable
-              your contact link.
-            </p>
-          )}
-          <p>
-            <Link className="text-link" href="/work">
-              Explore my work ↗
-            </Link>
-          </p>
+          <Link className={s.textLink} href="/portfolio-design">
+            Read the portfolio design article →
+          </Link>
         </div>
+      </section>
+      <div className={s.contact}>
+        <h2>Let’s connect.</h2>
+        <a className={s.primary} href="mailto:jec87@njit.edu">
+          jec87@njit.edu <Arrow />
+        </a>
       </div>
     </div>
   );

@@ -1,88 +1,114 @@
+import { Arrow } from "@/components/arrow";
 import Link from "next/link";
 import { repo } from "@/content/portfolio";
-
-export const metadata = { title: "Portfolio design and career research" };
+import s from "../portfolio.module.css";
+export const metadata = { title: "Portfolio design" };
 export default function PortfolioDesign() {
   return (
-    <div className="section-pad">
-      <div className="page-intro">
-        <p className="eyebrow">01 / PORTFOLIO DESIGN</p>
-        <h1>Who did what?</h1>
-        <p className="intro-copy">
-          I built this portfolio for a hiring manager evaluating me for a UX/UI
-          Designer role. I wanted them to find one design decision, my part in
-          it and the evidence behind it.
+    <div className={s.page}>
+      <header className={s.pageIntro}>
+        <p className={s.micro}>PORTFOLIO / CAREER RESEARCH</p>
+        <h1>
+          A clearer path
+          <br />
+          to the work.
+        </h1>
+        <p>
+          A portfolio for a hiring manager evaluating me for a UX/UI Designer
+          role.
         </p>
-        <div className="button-row">
-          <Link className="text-link" href="/">
-            Explore the portfolio ↗
+        <div className={s.projectLinks}>
+          <Link href="/" className={s.primary}>
+            Explore the portfolio <Arrow />
           </Link>
-          <a className="text-link" href={repo}>
-            View code ↗
+          <a href={repo} className={s.textLink}>
+            View code <Arrow />
           </a>
         </div>
-      </div>
-      <div className="case-sections">
+      </header>
+      <div className={s.article}>
         <section>
-          <p className="eyebrow">01</p>
-          <h2>A consistent path</h2>
+          <h2>
+            <span>01 / THE READER</span>What should they find?
+          </h2>
+          <p>
+            My career research emphasizes interaction design, prototypes and
+            usability. I want a recruiter to find a project, see my contribution
+            and try the result.{" "}
+            <a
+              className={s.textLink}
+              href={repo + "/blob/main/docs/review-1-individual.md"}
+            >
+              Career research record <Arrow />
+            </a>
+          </p>
+        </section>
+        <section>
+          <h2>
+            <span>02 / THE DECISION</span>Two projects. One path.
+          </h2>
+          <p>
+            I used a shared card layout with a case study and demo link for each
+            project. Reset shows a guided choice flow. Source Desk shows my
+            source-tracing and citation work in a team. Each case study names my
+            role before describing the implementation.
+          </p>
+        </section>
+        <section>
+          <h2>
+            <span>03 / THE CHANGE</span>Less searching.
+          </h2>
+          <p>
+            I removed the placeholder portrait, repeated introductions and
+            tutorial links from the main navigation. Work, About, Résumé and
+            Contact are now the primary paths. The old AI Assistant link opens
+            Reset. Required research and evaluation records remain available
+            from the footer and case studies.
+          </p>
+        </section>
+        <section>
+          <h2>
+            <span>04 / CAREER EVIDENCE</span>A consistent experience.
+          </h2>
           <p>
             The{" "}
             <a
-              className="text-link"
+              className={s.textLink}
               href="https://jobs.lever.co/palantir/4c0fb3a1-8256-4d14-9a27-23727235752e"
             >
-              Palantir Product Designer posting
+              Palantir Product Designer posting <Arrow />
             </a>{" "}
-            describes using reusable components to keep interactions consistent.
-            I used a shared case study template so a recruiter can compare
-            projects without relearning the layout.
+            describes reusable components for consistency. I applied that
+            principle to project links and case studies, so the reader can
+            compare the work using the same structure.
           </p>
         </section>
         <section>
-          <p className="eyebrow">02</p>
-          <h2>Making ownership visible</h2>
+          <h2>
+            <span>05 / HELP &amp; CHECKS</span>Reviewing the result.
+          </h2>
           <p>
-            The previous template repeated its links and buried ownership in the
-            project description. I moved my contribution and the demo above the
-            diagram. For{" "}
-            <Link className="text-link" href="/work/source-desk">
-              Source Desk
-            </Link>
-            , that separates my citation research from the team’s
-            implementation. In the{" "}
-            <Link className="text-link" href="/work/portfolio-assistant">
-              assistant
-            </Link>
-            , readers can follow a question to its source.
-          </p>
-        </section>
-        <section>
-          <p className="eyebrow">03</p>
-          <h2>What I checked</h2>
-          <p>
-            On the previous release I checked links, keyboard navigation and the
-            phone layout. AI helped revise the template and draft the new copy.
-            The team record credits me with the source trace, comparison and
-            citation story, so I kept those claims separate from the team’s test
-            results.
-          </p>
-          <p>
+            AI assisted with copy, implementation and automated checks. The
+            redesign uses real product previews, clear ownership,
+            keyboard-accessible links and a phone layout. Classmate feedback and
+            a repeat task must be recorded separately from automated checks.{" "}
             <a
-              className="text-link"
-              href={
-                repo +
-                "/blob/main/docs/review-4-individual.md#portfolio-and-career-research"
-              }
+              className={s.textLink}
+              href={repo + "/blob/main/docs/portfolio-refresh.md"}
             >
-              Research, checks and review ↗
+              Redesign checks <Arrow />
             </a>
           </p>
         </section>
       </div>
-      <Link className="text-link" href="/individual-final">
-        ← Both articles
-      </Link>
+      <div className={s.next}>
+        <Link href="/individual-final" className={s.textLink}>
+          ← Both individual articles
+        </Link>
+        <Link href="/work/portfolio-assistant" className={s.secondary}>
+          Read about Reset →
+        </Link>
+      </div>
     </div>
   );
 }

@@ -13,9 +13,9 @@ export const projects = [
     slug: "portfolio-assistant",
     title: "Reset · Study Break Finder",
     discipline: "Individual / RAG and interaction design",
-    image: "/is373/reset.svg",
+    image: "/project-previews/reset.png",
     imageAlt:
-      "Reset guides a student through mood, time, energy and setting to a source-linked break.",
+      "Reset welcome screen with a question box, Find my break and Surprise me buttons.",
     summary: "A small break that fits the moment.",
     contribution:
       "I chose a study-break use case and requested a guided experience inspired by Dopamenu. AI assisted with the catalog, interface, retrieval and tests. My role includes choosing the scope and reviewing actual checks.",
@@ -24,7 +24,7 @@ export const projects = [
     process:
       "Reset filters an original catalog by mood, maximum time, energy and setting before ranking eligible passages in Chroma. The selected passage goes to SmolLM2. A strict source check replaces unverified wording with a labeled source description.",
     outcome:
-      "The prototype includes a four-step flow, a surprise pick, a source catalog and receipts saved in the browser. The original portfolio assistant remains available at /rag. Evaluation and release notes distinguish automated checks from peer review.",
+      "The prototype includes a four-step flow, a surprise pick, a source catalog and receipts saved in the browser. Evaluation and release notes distinguish automated checks from peer review.",
     reflection:
       "Time estimates are approximate and the activity set is small. A mood choice narrows the catalog, while a free-text note only helps rank remaining choices. The system cannot infer every constraint from a note. Source copying protects wording but does not establish that an activity is useful to a particular person.",
     demo: "/reset",
@@ -37,9 +37,9 @@ export const projects = [
     slug: "source-desk",
     title: "Source Desk",
     discipline: "Team / Editorial workflow",
-    image: "/is373/review.svg",
+    image: "/project-previews/source-desk.svg",
     imageAlt:
-      "A cited draft reaches an editor who can approve it or return it for revision.",
+      "Workflow illustration of source checking, a cited draft and an editor’s approval or return decision.",
     summary: "When is an AI-generated study guide ready to publish?",
     contribution:
       "I traced the human approval requirement to the course brief, compared vector and graph retrieval, and designed a citation check with AI assistance. I raised the risk of edits at an unchanged URL. BombayV directed the AI-assisted implementation and published the guide.",

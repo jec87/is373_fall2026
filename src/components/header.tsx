@@ -1,34 +1,34 @@
 "use client";
+import { Arrow } from "@/components/arrow";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ThemePicker } from "./theme-picker";
 export function Header() {
   const path = usePathname();
   return (
-    <header className="site-header">
-      <Link className="wordmark" href="/" aria-label="IS373 home">
-        IS373<span className="wordmark-dot">.</span>
+    <header className="personal-header">
+      <Link className="personal-mark" href="/" aria-label="Jiyeon Choi home">
+        jc<span>✳</span>
       </Link>
       <nav aria-label="Main navigation">
-        {[
-          ["/work", "Work"],
-          ["/about", "About"],
-          ["/rag", "AI Assistant"],
-          ["/learn", "Field guide"],
-          ["/studio", "Make it yours"],
-        ].map(([href, label]) => (
-          <Link
-            key={href}
-            href={href}
-            aria-current={
-              path === href || path.startsWith(href + "/") ? "page" : undefined
-            }
-          >
-            {label}
-          </Link>
-        ))}
+        <Link
+          href="/work"
+          aria-current={path.startsWith("/work") ? "page" : undefined}
+        >
+          Work
+        </Link>
+        <Link
+          href="/about"
+          aria-current={path === "/about" ? "page" : undefined}
+        >
+          About
+        </Link>
+        <a href="/resume.docx" download>
+          Résumé <Arrow />
+        </a>
+        <a href="mailto:jec87@njit.edu">
+          Let’s talk <Arrow />
+        </a>
       </nav>
-      <ThemePicker />
     </header>
   );
 }

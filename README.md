@@ -164,3 +164,5 @@ Verified SSH settings:
 ![Successful SSH Login](docs/evidence/ssh-login.png)
 
 [Reset study-break prototype and verification](docs/reset-release.md)
+
+[Personal portfolio refresh and checks](docs/portfolio-refresh.md)
