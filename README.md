@@ -162,3 +162,5 @@ Verified SSH settings:
 **Non-Root SSH Login Evidence**
 
 ![Successful SSH Login](docs/evidence/ssh-login.png)
+
+[Reset study-break prototype and verification](docs/reset-release.md)

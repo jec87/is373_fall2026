@@ -1,0 +1,290 @@
+[
+  {
+    "id": "RST-01",
+    "title": "Desk doodle",
+    "steps": "Draw ten little shapes, then turn each one into something different.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "restless"
+    ],
+    "supplies": "Paper and a pen",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-02",
+    "title": "One-song reset",
+    "steps": "Choose one song you already have access to. Listen without doing another task.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "indoors",
+    "moods": [
+      "tired",
+      "overwhelmed"
+    ],
+    "supplies": "Your own music",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-03",
+    "title": "Window sketch",
+    "steps": "Look through a nearby window and sketch three shapes you can see.",
+    "minutes": 10,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "bored"
+    ],
+    "supplies": "Paper and a pen",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-04",
+    "title": "Paper sculpture",
+    "steps": "Fold a spare sheet of paper into a small sculpture. Try a second shape with the same sheet.",
+    "minutes": 10,
+    "energy": "medium",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "restless"
+    ],
+    "supplies": "Scrap paper",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-05",
+    "title": "Color hunt",
+    "steps": "Find five objects of one color in the room. Write or sketch what you found.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "indoors",
+    "moods": [
+      "bored",
+      "overwhelmed"
+    ],
+    "supplies": "None",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-06",
+    "title": "Fresh-air loop",
+    "steps": "Choose a familiar, accessible outdoor path and take a short loop, leaving time to return.",
+    "minutes": 15,
+    "energy": "medium",
+    "place": "outdoors",
+    "moods": [
+      "restless",
+      "bored"
+    ],
+    "supplies": "A suitable familiar route",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-07",
+    "title": "Photo details",
+    "steps": "On a familiar outdoor route, use your phone to photograph three interesting textures.",
+    "minutes": 15,
+    "energy": "medium",
+    "place": "outdoors",
+    "moods": [
+      "creative",
+      "restless"
+    ],
+    "supplies": "Phone and a familiar route",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-08",
+    "title": "Cloud notes",
+    "steps": "Sit somewhere outdoors that you can comfortably access. Write three short descriptions of the sky.",
+    "minutes": 10,
+    "energy": "low",
+    "place": "outdoors",
+    "moods": [
+      "tired",
+      "creative"
+    ],
+    "supplies": "A seat and optional paper",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-09",
+    "title": "A small tidy",
+    "steps": "Pick one small part of your desk, put loose items away, and stop when the timer ends.",
+    "minutes": 5,
+    "energy": "medium",
+    "place": "desk",
+    "moods": [
+      "restless",
+      "overwhelmed"
+    ],
+    "supplies": "Your own desk",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-10",
+    "title": "Puzzle pause",
+    "steps": "Make a five-letter word, then see how many shorter words you can form from its letters.",
+    "minutes": 10,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "bored",
+      "creative"
+    ],
+    "supplies": "Paper or a notes app",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-11",
+    "title": "Sketch swap",
+    "steps": "With a friend, each draw an everyday object for two minutes. Swap drawings and add a detail.",
+    "minutes": 10,
+    "energy": "low",
+    "place": "indoors",
+    "moods": [
+      "social",
+      "creative"
+    ],
+    "supplies": "A willing friend, paper and pens",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-12",
+    "title": "Conversation cards",
+    "steps": "With a friend, take turns asking a light question, such as a favorite song or a place you want to visit.",
+    "minutes": 15,
+    "energy": "low",
+    "place": "indoors",
+    "moods": [
+      "social",
+      "tired"
+    ],
+    "supplies": "A willing friend",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-13",
+    "title": "Walking catch-up",
+    "steps": "Ask a friend to join a short walk along a familiar, accessible route and return together.",
+    "minutes": 20,
+    "energy": "medium",
+    "place": "outdoors",
+    "moods": [
+      "social",
+      "restless"
+    ],
+    "supplies": "A willing friend and a suitable route",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-14",
+    "title": "Desk postcard",
+    "steps": "Write a short encouraging postcard to your future self and keep it with your notes.",
+    "minutes": 10,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "overwhelmed",
+      "creative"
+    ],
+    "supplies": "Paper and a pen",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-15",
+    "title": "Music and movement",
+    "steps": "Play one song you already have and move in a way comfortable for you in a clear space.",
+    "minutes": 5,
+    "energy": "high",
+    "place": "indoors",
+    "moods": [
+      "restless",
+      "bored"
+    ],
+    "supplies": "Clear space and your own music",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-16",
+    "title": "Mini comic",
+    "steps": "Draw a three-panel comic about your study session. Stick figures are welcome.",
+    "minutes": 20,
+    "energy": "medium",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "bored"
+    ],
+    "supplies": "Paper and a pen",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-17",
+    "title": "Quiet pause",
+    "steps": "Set a five-minute timer. Sit comfortably and take a screen-free pause without adding another task.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "indoors",
+    "moods": [
+      "tired",
+      "overwhelmed"
+    ],
+    "supplies": "A comfortable place",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-18",
+    "title": "Object story",
+    "steps": "Choose three objects on your desk and invent a short story linking them.",
+    "minutes": 10,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "bored"
+    ],
+    "supplies": "Three everyday objects",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  }
+]

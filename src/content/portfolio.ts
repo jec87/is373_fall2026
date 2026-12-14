@@ -11,29 +11,27 @@ export const group = "https://github.com/BombayV/is373-group-project";
 export const projects = [
   {
     slug: "portfolio-assistant",
-    title: "Portfolio AI Assistant",
-    discipline: "Individual / Retrieval-augmented generation",
-    image: "/is373/passage.svg",
+    title: "Reset · Study Break Finder",
+    discipline: "Individual / RAG and interaction design",
+    image: "/is373/reset.svg",
     imageAlt:
-      "A question leads to a highlighted passage and an answer with a source.",
-    summary: "Can a reader check where an AI answer came from?",
+      "Reset guides a student through mood, time, energy and setting to a source-linked break.",
+    summary: "A small break that fits the moment.",
     contribution:
-      "I chose Chroma, curated the project summaries and tested the earlier release against supported and unsupported questions. AI assisted with implementation and debugging.",
+      "I chose a study-break use case and requested a guided experience inspired by Dopamenu. AI assisted with the catalog, interface, retrieval and tests. My role includes choosing the scope and reviewing actual checks.",
     problem:
-      "A confident answer can hide a gap in a source. A visitor needs to see what the assistant read before deciding whether to trust it.",
+      "A student between study sessions wants a break that fits their available time, energy and setting.",
     process:
-      "I split my portfolio notes into five paragraphs. The importer upserts each paragraph into Chroma under a stable ID. Chroma retrieves the closest passage for a question, and SmolLM2 generates a short answer from that passage. For this small collection, I wanted passage search without managing a PostgreSQL server or defining relationships in Neo4j.",
+      "Reset filters an original catalog by mood, maximum time, energy and setting before ranking eligible passages in Chroma. The selected passage goes to SmolLM2. A strict source check replaces unverified wording with a labeled source description.",
     outcome:
-      "In my December 6 check, a budget question produced an invented $10,000 figure. I tightened the prompt and added a check for unsupported financial questions. The repeat test reported insufficient information. That test used the previous data set.",
+      "The prototype includes a four-step flow, a surprise pick, a source catalog and receipts saved in the browser. The original portfolio assistant remains available at /rag. Evaluation and release notes distinguish automated checks from peer review.",
     reflection:
-      "The financial check covers specific words. A different unsupported question can still produce an error. I added a link to the source paragraph so readers can compare it with the answer. Try asking what Source Desk does, then ask for its budget.",
-    demo: "/rag",
-    repository: repo + "/tree/main/rag",
-    evidence: repo + "/blob/main/docs/review-3-rag.md",
-    record:
-      repo +
-      "/blob/main/docs/review-4-individual.md#rag-app-and-technical-research",
-    source: repo + "/blob/main/rag/sources/portfolio.txt",
+      "Time estimates are approximate and the activity set is small. A mood choice narrows the catalog, while a free-text note only helps rank remaining choices. The system cannot infer every constraint from a note. Source copying protects wording but does not establish that an activity is useful to a particular person.",
+    demo: "/reset",
+    repository: repo + "/tree/main/rag/reset",
+    evidence: repo + "/blob/main/docs/reset-release.md#checks",
+    record: repo + "/blob/main/docs/reset-release.md",
+    source: "/reset/sources",
   },
   {
     slug: "source-desk",

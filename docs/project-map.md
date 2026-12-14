@@ -66,3 +66,11 @@ Digital Closet**. The workflow installs a provided key atomically in
 `/opt/is218-digital-closet/openai.env` and injects that env file into the app.
 An omitted secret preserves any server key already configured. The Flask
 repository implements photo discovery and the private wardrobe assistant.
+
+## Reset study-break prototype
+
+The individual demo at /reset uses src/app/reset/page.tsx and reset.module.css.
+Source cards live in rag/reset/activities.json with a matching static catalog
+in src/content/reset-activities.json. The original portfolio assistant remains
+at /rag. /api/reset invokes rag/reset/recommend.py. The existing importer also
+imports the separate reset Chroma collection. See reset-release.md for checks.

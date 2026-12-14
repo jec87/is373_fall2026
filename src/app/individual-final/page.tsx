@@ -42,12 +42,12 @@ export default function IndividualFinal() {
             </Link>
           </h2>
           <p>
-            How a retrieved passage becomes an answer, and where the model can
-            go wrong.
+            A study-break finder with guided choices, filtered retrieval and
+            source-linked results.
           </p>
           <p>
-            <Link className="text-link" href="/rag">
-              Ask a question
+            <Link className="text-link" href="/reset">
+              Find a study break
             </Link>
           </p>
           <p>

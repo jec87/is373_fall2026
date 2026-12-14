@@ -27,3 +27,9 @@ print("Stored chunks:", collection.count())
 
 for i, chunk in enumerate(chunks):
     print(f"Chunk {i+1}: {chunk}")
+
+# Keep the Reset collection separate from the portfolio collection.
+import sys
+sys.path.insert(0, str(base / "reset"))
+from import_reset import import_reset
+import_reset()
