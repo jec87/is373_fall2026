@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="800" height="560">
+<rect width="800" height="560" fill="#c5d4ff"/>
+<g font-family="Arial,sans-serif" fill="#141414">
+<text x="50" y="70" font-size="21" letter-spacing="3">01 / RETRIEVAL</text>
+<text x="750" y="70" text-anchor="end" font-size="21">CHROMA + SmolLM2</text>
+<path stroke="#141414" stroke-width="3" d="M50 92H750"/>
+<text x="46" y="167" font-weight="bold" font-size="61" letter-spacing="-3">What is Source Desk?</text>
+<g stroke="#141414" stroke-width="4"><path fill="#141414" d="M73 241H386V500H73z"/><path fill="#fffdf3" d="M52 220H365V479H52z"/><path stroke-width="10" d="M81 306H321M81 402H270M81 431H300"/><path stroke="#fbc647" stroke-width="44" d="M75 353H337"/></g>
+<text x="80" y="269" font-size="21">PASSAGE 03</text><text x="82" y="361" font-size="22" font-weight="bold">cited study guide draft</text>
+<path stroke="#141414" fill="none" stroke-width="8" d="M404 352H476M447 324L477 352 447 380"/>
+<rect x="501" y="220" width="248" height="259" rx="22" fill="#151515"/>
+<g fill="#fffdf3"><text x="527" y="269" font-size="21">ANSWER</text><text x="527" y="327" font-size="29" font-weight="bold">It drafts a<tspan x="527" dy="36">study guide.</tspan></text><text x="527" y="439" font-size="22" fill="#fbc647">Source [03] ↗</text></g></g></svg>

@@ -1,9 +1,9 @@
-Jiyeon Choi is an NJIT student pursuing a career in UX/UI design.
+Jiyeon Choi is an NJIT student pursuing a UX/UI Designer role. Her IS373 portfolio features the individual Portfolio AI Assistant and the team project Source Desk.
 
-Digital Closet is an individual wardrobe application that allows users to organize clothing, upload images, and save outfits.
+The Portfolio AI Assistant uses Chroma for persistent vector retrieval and SmolLM2 to generate answers. It retrieves one portfolio passage and displays it alongside the answer so readers can check the evidence.
 
-Digital Closet uses Flask, SQLite, account authentication, and visual clothing categories. The project achieved 33 passing tests and 94% test coverage.
+Source Desk turns public course material into a cited study guide draft. An editor checks the sources and approves or returns the draft before students can see it.
 
-Bench & Bolt is a group application designed to help repair shop staff receive and manage customer inquiries using Flask and SQLite.
+Jiyeon Choi contributed the Source Desk source trace, compared vector and graph retrieval, and designed a citation check with AI assistance. She raised the risk that a source page could change without its URL changing.
 
-The portfolio currently features Digital Closet and Bench & Bolt. Jiyeon focuses on usability, visual design, and user-centered application development.
+Source Desk stores passages and review decisions in PostgreSQL. It uses Jina embeddings and pgvector to retrieve two source summaries for Groq. A changed imported source withdraws affected published content until a new draft is reviewed.

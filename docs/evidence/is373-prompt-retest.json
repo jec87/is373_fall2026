@@ -1,0 +1,26 @@
+{
+  "before_from_local_transcript": [
+    "Source Desk is a public course material turned into a cited study guide draft.",
+    "The source does not provide enough information."
+  ],
+  "after": [
+    {
+      "question": "What does Source Desk do?",
+      "source": "portfolio.txt",
+      "chunk_id": "portfolio-3",
+      "retrieved_passage": "Source Desk turns public course material into a cited study guide draft. An editor checks the sources and approves or returns the draft before students can see it.",
+      "answer": "Source Desk is a public course material turned into a cited study guide draft.",
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    },
+    {
+      "question": "What was the budget for Source Desk?",
+      "source": "portfolio.txt",
+      "chunk_id": "portfolio-3",
+      "retrieved_passage": "Source Desk turns public course material into a cited study guide draft. An editor checks the sources and approves or returns the draft before students can see it.",
+      "answer": "The source does not provide enough information.",
+      "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+    }
+  ],
+  "exact_source_check": false,
+  "budget_check": true
+}

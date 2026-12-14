@@ -22,10 +22,9 @@ export default function Home() {
           </h1>
 
           <p>
-            Aspiring UX/UI designer exploring the connection between people,
-            design, and technology.
+            Aspiring UX/UI designer at NJIT.
             <br />
-            Creating simple and thoughtful digital experiences.
+            I design ways for readers to check AI answers and review sources.
           </p>
 
           <div className="button-row">
@@ -66,10 +65,10 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <p className="eyebrow">01 / THE WORK</p>
-            <h2>Start with a question.</h2>
+            <h2>Selected IS373 projects.</h2>
           </div>
-          <Link className="text-link" href="/work">
-            All projects ↗
+          <Link className="text-link" href="/individual-final">
+            Portfolio &amp; RAG articles ↗
           </Link>
         </div>
 
@@ -90,7 +89,7 @@ export default function Home() {
               </div>
 
               <div className="project-meta">
-                <span>0{i + 1} / IN PROGRESS</span>
+                <span>0{i + 1} / CASE STUDY</span>
                 <span aria-hidden="true">↗</span>
               </div>
 

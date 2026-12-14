@@ -37,7 +37,7 @@ messages = [
     },
     {
         "role": "user",
-        "content": f"Passage: {passage}\nQuestion: {question}\nGive a short factual answer using the exact terms from the passage."
+        "content": f"Passage: {passage}\nQuestion: {question}\nCopy one complete sentence from the passage that directly answers the question. Keep the original subject and verb. Do not rewrite it. If no sentence answers the question, reply: The source does not provide enough information."
     }
 ]
 
@@ -62,6 +62,7 @@ answer = tokenizer.decode(
     skip_special_tokens=True
 )
 
+raw_answer = answer.strip()
 # Guard against unsupported financial claims.
 if any(word in question.lower() for word in
        ["budget", "cost", "price", "funding"]):
@@ -69,7 +70,29 @@ if any(word in question.lower() for word in
                ["budget", "cost", "price", "funding", "$"]):
         answer = "The source does not provide enough information."
 
+# Source comparison: exact copies only. This checks wording, not relevance.
+import os
+import re
+refusal = "The source does not provide enough information."
+candidate = answer.strip().strip('"“”').strip()
+sentences = re.split(r"(?<=[.!?])\s+", passage.strip())
+if candidate == refusal:
+    mode = "insufficient"
+    answer = refusal
+elif candidate and candidate in sentences + [passage.strip()]:
+    mode = "model"
+    answer = candidate
+else:
+    mode = "source"
+    answer = "Source excerpt: " + passage.strip()
+
+diagnostics = {}
+if os.environ.get("IS373_LOCAL_TRACE") == "1":
+    diagnostics = {"raw_model_output": raw_answer}
+
 print(json.dumps({
+    **diagnostics,
+    "answer_mode": mode,
     "question": question,
     "source": source,
     "chunk_id": chunk_id,

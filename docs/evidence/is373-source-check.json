@@ -1,0 +1,32 @@
+[
+  {
+    "raw_model_output": "Source Desk is a public course material turned into a cited study guide draft.",
+    "answer_mode": "source",
+    "question": "What does Source Desk do?",
+    "source": "portfolio.txt",
+    "chunk_id": "portfolio-3",
+    "retrieved_passage": "Source Desk turns public course material into a cited study guide draft. An editor checks the sources and approves or returns the draft before students can see it.",
+    "answer": "Source excerpt: Source Desk turns public course material into a cited study guide draft. An editor checks the sources and approves or returns the draft before students can see it.",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  {
+    "raw_model_output": "The source does not provide enough information.",
+    "answer_mode": "insufficient",
+    "question": "What was the budget for Source Desk?",
+    "source": "portfolio.txt",
+    "chunk_id": "portfolio-3",
+    "retrieved_passage": "Source Desk turns public course material into a cited study guide draft. An editor checks the sources and approves or returns the draft before students can see it.",
+    "answer": "The source does not provide enough information.",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  },
+  {
+    "raw_model_output": "The Portfolio AI Assistant uses Chroma for persistent vector retrieval and SmolLM2 to generate answers.",
+    "answer_mode": "model",
+    "question": "What does the Portfolio AI Assistant use for persistent vector retrieval?",
+    "source": "portfolio.txt",
+    "chunk_id": "portfolio-2",
+    "retrieved_passage": "The Portfolio AI Assistant uses Chroma for persistent vector retrieval and SmolLM2 to generate answers. It retrieves one portfolio passage and displays it alongside the answer so readers can check the evidence.",
+    "answer": "The Portfolio AI Assistant uses Chroma for persistent vector retrieval and SmolLM2 to generate answers.",
+    "model": "HuggingFaceTB/SmolLM2-135M-Instruct"
+  }
+]
