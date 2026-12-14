@@ -6,6 +6,10 @@ on:
     branches: [qa, main]
   workflow_dispatch:
   
+concurrency:
+  group: is373-portfolio-deploy
+  cancel-in-progress: false
+
 permissions:
   contents: read
   packages: write
@@ -65,6 +69,47 @@ jobs:
           ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes \
             "$SSH_USER@$SSH_HOST" "IMAGE='$IMAGE' bash -se" <<'REMOTE'
           set -euo pipefail
+
+          # Remove only obsolete portfolio image tags before downloading.
+          repo=ghcr.io/jec87/is373_fall2026
+          echo "Disk space before portfolio image cleanup:"
+          df -h /var/lib/docker /var/lib/containerd 2>/dev/null || df -h /
+          # Protect images associated with running AND stopped containers.
+          protected=""
+          while read -r container_id; do
+            [ -n "$container_id" ] || continue
+            image_id=$(sudo -n docker inspect --format '{{.Image}}' "$container_id")
+            protected="$protected $image_id"
+          done < <(sudo -n docker ps -aq)
+          
+          # Docker lists newer images first. Retain the first two SHA release IDs too.
+          kept=0
+          release_ids=""
+          rows=$(sudo -n docker image ls --no-trunc --format '{{.Repository}}|{{.Tag}}|{{.ID}}')
+          while IFS='|' read -r image_repo tag image_id; do
+            [ "$image_repo" = "$repo" ] || continue
+            [[ "$tag" =~ ^[0-9a-f]{40}$ ]] || continue
+            case " $release_ids " in *" $image_id "*) continue;; esac
+            release_ids="$release_ids $image_id"
+            if [ "$kept" -lt 2 ]; then
+              protected="$protected $image_id"
+              kept=$((kept + 1))
+            fi
+          done <<< "$rows"
+          
+          while IFS='|' read -r image_repo tag image_id; do
+            [ "$image_repo" = "$repo" ] || continue
+            [[ "$tag" =~ ^[0-9a-f]{40}$ ]] || continue
+            case " $protected " in *" $image_id "*) continue;; esac
+            echo "Removing unused old portfolio tag: $image_repo:$tag"
+            # No --force. Docker refuses removal if another container now uses it.
+            if ! sudo -n docker image rm "$image_repo:$tag"; then
+              echo "Image retained because Docker refused removal."
+            fi
+          done <<< "$rows"
+          
+          echo "Disk space after portfolio image cleanup:"
+          df -h /var/lib/docker /var/lib/containerd 2>/dev/null || df -h /
 
           sudo -n docker pull "$IMAGE"
 
@@ -194,6 +239,47 @@ jobs:
             "$SSH_USER@$SSH_HOST" \
             "IMAGE='$IMAGE' bash -se" <<'REMOTE'
           set -euo pipefail
+
+          # Remove only obsolete portfolio image tags before downloading.
+          repo=ghcr.io/jec87/is373_fall2026
+          echo "Disk space before portfolio image cleanup:"
+          df -h /var/lib/docker /var/lib/containerd 2>/dev/null || df -h /
+          # Protect images associated with running AND stopped containers.
+          protected=""
+          while read -r container_id; do
+            [ -n "$container_id" ] || continue
+            image_id=$(sudo -n docker inspect --format '{{.Image}}' "$container_id")
+            protected="$protected $image_id"
+          done < <(sudo -n docker ps -aq)
+          
+          # Docker lists newer images first. Retain the first two SHA release IDs too.
+          kept=0
+          release_ids=""
+          rows=$(sudo -n docker image ls --no-trunc --format '{{.Repository}}|{{.Tag}}|{{.ID}}')
+          while IFS='|' read -r image_repo tag image_id; do
+            [ "$image_repo" = "$repo" ] || continue
+            [[ "$tag" =~ ^[0-9a-f]{40}$ ]] || continue
+            case " $release_ids " in *" $image_id "*) continue;; esac
+            release_ids="$release_ids $image_id"
+            if [ "$kept" -lt 2 ]; then
+              protected="$protected $image_id"
+              kept=$((kept + 1))
+            fi
+          done <<< "$rows"
+          
+          while IFS='|' read -r image_repo tag image_id; do
+            [ "$image_repo" = "$repo" ] || continue
+            [[ "$tag" =~ ^[0-9a-f]{40}$ ]] || continue
+            case " $protected " in *" $image_id "*) continue;; esac
+            echo "Removing unused old portfolio tag: $image_repo:$tag"
+            # No --force. Docker refuses removal if another container now uses it.
+            if ! sudo -n docker image rm "$image_repo:$tag"; then
+              echo "Image retained because Docker refused removal."
+            fi
+          done <<< "$rows"
+          
+          echo "Disk space after portfolio image cleanup:"
+          df -h /var/lib/docker /var/lib/containerd 2>/dev/null || df -h /
 
           sudo -n docker pull "$IMAGE"
 
