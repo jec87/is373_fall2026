@@ -101,3 +101,12 @@ suit every user's access needs. No location permission is requested.
 Next verification is the model path on the existing app environment and the
 hosted release, followed by classmate review. Do not describe this release
 as peer-tested before that happens.
+
+## Peer feedback update
+
+The user reported that a classmate found the earlier experience difficult to
+navigate and use. After the redesign, the classmate described the portfolio as
+much better and easier to navigate and Reset as useful and something they could
+see themselves using. [Issue #1](https://github.com/jec87/is373_fall2026/issues/1) records the feedback.
+The classmate's exact retrieval questions and passage results were not recorded.
+See [Individual Improve](review-4-individual.md) for the full account.
