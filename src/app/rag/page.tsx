@@ -21,11 +21,16 @@ export default function RagPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  const index = result?.retrieved_passage ? passages.indexOf(result.retrieved_passage.trim()) : -1;
+  const index = result?.retrieved_passage
+    ? passages.indexOf(result.retrieved_passage.trim())
+    : -1;
   const current = index >= 0 && result?.chunk_id === "portfolio-" + (index + 1);
 
-  const excerpt = result?.answer_mode === "source" || result?.answer?.startsWith("Source excerpt: ");
-  const insufficient = result?.answer === "The source does not provide enough information.";
+  const excerpt =
+    result?.answer_mode === "source" ||
+    result?.answer?.startsWith("Source excerpt: ");
+  const insufficient =
+    result?.answer === "The source does not provide enough information.";
 
   async function ask() {
     if (loading || !question.trim()) return;
@@ -67,12 +72,31 @@ export default function RagPage() {
         inaccuracies.
       </p>
 
-      <p>Try a question about Source Desk, then ask for a detail the notes leave out.</p>
-      <div style={{display:"flex", gap:12, flexWrap:"wrap", marginBlock:16}}>
-        {["What does Source Desk do?", "What was the budget for Source Desk?"].map((example) => (
-          <button key={example} disabled={loading}
-            style={{padding:10,border:"1px solid currentColor", textAlign:"left"}}
-            onClick={() => {setQuestion(example);setResult(null);setError("");}}>
+      <p>
+        Try a question about Source Desk, then ask for a detail the notes leave
+        out.
+      </p>
+      <div
+        style={{ display: "flex", gap: 12, flexWrap: "wrap", marginBlock: 16 }}
+      >
+        {[
+          "What does Source Desk do?",
+          "What was the budget for Source Desk?",
+        ].map((example) => (
+          <button
+            key={example}
+            disabled={loading}
+            style={{
+              padding: 10,
+              border: "1px solid currentColor",
+              textAlign: "left",
+            }}
+            onClick={() => {
+              setQuestion(example);
+              setResult(null);
+              setError("");
+            }}
+          >
             {example}
           </button>
         ))}
@@ -83,16 +107,23 @@ export default function RagPage() {
         value={question}
         disabled={loading}
         onKeyDown={(event) => {
-          if (event.key === "Enter" && !event.nativeEvent.isComposing) void ask();
+          if (event.key === "Enter" && !event.nativeEvent.isComposing)
+            void ask();
         }}
         maxLength={300}
-        onChange={(e) => {setQuestion(e.target.value);setResult(null);setError("");}}
+        onChange={(e) => {
+          setQuestion(e.target.value);
+          setResult(null);
+          setError("");
+        }}
         placeholder="What does Source Desk do?"
         style={{
           width: "100%",
           padding: 12,
           margin: "12px 0",
-          border: "1px solid currentColor", background: "transparent", color: "inherit",
+          border: "1px solid currentColor",
+          background: "transparent",
+          color: "inherit",
           borderRadius: 8,
         }}
       />
@@ -114,11 +145,25 @@ export default function RagPage() {
 
       {result && (
         <section aria-live="polite" style={{ marginTop: 32, lineHeight: 1.8 }}>
-          {!current && <p role="alert">This passage does not match the current portfolio notes. Check the deployed import before relying on this answer.</p>}
-          <h2>{excerpt ? "Source excerpt" : insufficient ? "Insufficient information" : "Model answer"}</h2>
+          {!current && (
+            <p role="alert">
+              This passage does not match the current portfolio notes. Check the
+              deployed import before relying on this answer.
+            </p>
+          )}
+          <h2>
+            {excerpt
+              ? "Source excerpt"
+              : insufficient
+                ? "Insufficient information"
+                : "Model answer"}
+          </h2>
           {excerpt ? (
             <>
-              <p>The generated wording did not match the source. Check this passage for relevance.</p>
+              <p>
+                The generated wording did not match the source. Check this
+                passage for relevance.
+              </p>
               <blockquote>{result.retrieved_passage}</blockquote>
             </>
           ) : (
@@ -132,17 +177,53 @@ export default function RagPage() {
           <h2>Source information</h2>
           <p>Imported document: {result.source}</p>
           <p>Stored chunk: {result.chunk_id}</p>
-          {current && <a className="text-link" href={repo + "/blob/main/rag/sources/portfolio.txt#L" + (2 * index + 1)}>Open cited paragraph ↗</a>}
+          {current && (
+            <a
+              className="text-link"
+              href={
+                repo +
+                "/blob/main/rag/sources/portfolio.txt#L" +
+                (2 * index + 1)
+              }
+            >
+              Open cited paragraph ↗
+            </a>
+          )}
           <p>AI model: {result.model}</p>
         </section>
       )}
 
       <section style={{ marginTop: 32 }}>
         <h2>Research and evidence</h2>
-        <p><Link className="text-link" href="/work/portfolio-assistant">Read the RAG case study ↗</Link></p>
-        <p><a className="text-link" href={repo + "/blob/main/rag/sources/portfolio.txt"}>Read all five source passages ↗</a></p>
-        <p><a className="text-link" href={repo + "/blob/main/docs/review-4-individual.md#rag-app-and-technical-research"}>Evaluation record ↗</a></p>
-        <p><a className="text-link" href={repo}>GitHub repository ↗</a></p>
+        <p>
+          <Link className="text-link" href="/work/portfolio-assistant">
+            Read the RAG case study ↗
+          </Link>
+        </p>
+        <p>
+          <a
+            className="text-link"
+            href={repo + "/blob/main/rag/sources/portfolio.txt"}
+          >
+            Read all five source passages ↗
+          </a>
+        </p>
+        <p>
+          <a
+            className="text-link"
+            href={
+              repo +
+              "/blob/main/docs/review-4-individual.md#rag-app-and-technical-research"
+            }
+          >
+            Evaluation record ↗
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href={repo}>
+            GitHub repository ↗
+          </a>
+        </p>
       </section>
     </div>
   );

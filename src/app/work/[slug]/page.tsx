@@ -37,12 +37,22 @@ export default async function Project({
         <h2>My contribution</h2>
         <p>{project.contribution}</p>
         <div className="button-row">
-          <Link className="text-link" href={project.demo}>Try the project ↗</Link>
-          <a className="text-link" href={project.repository}>View code ↗</a>
+          <Link className="text-link" href={project.demo}>
+            Try the project ↗
+          </Link>
+          <a className="text-link" href={project.repository}>
+            View code ↗
+          </a>
         </div>
       </section>
-      <Image className="case-cover" src={project.image} alt={project.imageAlt}
-        width={800} height={560} priority />
+      <Image
+        className="case-cover"
+        src={project.image}
+        alt={project.imageAlt}
+        width={800}
+        height={560}
+        priority
+      />
       <div className="case-sections">
         {[
           ["01", "The question", project.problem],
@@ -59,10 +69,26 @@ export default async function Project({
       </div>
       <section className="callout">
         <h2>Sources and checks</h2>
-        <p><a className="text-link" href={project.source}>Read the source ↗</a></p>
-        <p><a className="text-link" href={project.evidence}>View recorded checks ↗</a></p>
-        <p><a className="text-link" href={project.record}>Read the project record ↗</a></p>
-        <p><Link className="text-link" href="/individual-final">Portfolio and RAG articles ↗</Link></p>
+        <p>
+          <a className="text-link" href={project.source}>
+            Read the source ↗
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href={project.evidence}>
+            View recorded checks ↗
+          </a>
+        </p>
+        <p>
+          <a className="text-link" href={project.record}>
+            Read the project record ↗
+          </a>
+        </p>
+        <p>
+          <Link className="text-link" href="/individual-final">
+            Portfolio and RAG articles ↗
+          </Link>
+        </p>
       </section>
       <Link className="text-link" href="/work">
         Explore other projects ↗
