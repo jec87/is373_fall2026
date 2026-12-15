@@ -15,6 +15,9 @@ import psycopg
 from psycopg.rows import dict_row
 from psycopg.types.json import Jsonb
 from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi.exceptions import RequestValidationError
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.responses import JSONResponse
 from fastapi.responses import FileResponse, RedirectResponse
 from pydantic import BaseModel, Field, ValidationError
 
@@ -23,6 +26,14 @@ EMBED_MODEL = 'jina-embeddings-v5-text-nano'
 GEN_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-lite')
 PUBLIC_ORIGIN = os.environ.get('PUBLIC_ORIGIN', 'https://jiyeonchoi.xyz')
 app = FastAPI(title='IS373 Source Desk')
+
+
+@app.exception_handler(RequestValidationError)
+async def safe_account_validation(request, exc):
+    # Default validation details can echo a rejected password back in the body.
+    if request.url.path in ('/team/api/register', '/team/api/login'):
+        return JSONResponse(status_code=422, content={'detail': 'Check the username and password fields. New passwords must be 12–200 characters and match their confirmation.'})
+    return await request_validation_exception_handler(request, exc)
 
 
 def connect():
@@ -55,6 +66,17 @@ def initialize():
         db.execute('''CREATE TABLE IF NOT EXISTS login_attempts (
             client text NOT NULL, bucket bigint NOT NULL, count integer NOT NULL,
             PRIMARY KEY(client,bucket))''')
+        db.execute('''CREATE TABLE IF NOT EXISTS accounts (
+            username text PRIMARY KEY, password_hash text NOT NULL,
+            role text NOT NULL DEFAULT 'writer' CHECK(role IN ('writer','reviewer')),
+            created_at timestamptz NOT NULL DEFAULT now())''')
+        db.execute('CREATE UNIQUE INDEX IF NOT EXISTS accounts_username_lower ON accounts(lower(username))')
+        db.execute('''CREATE TABLE IF NOT EXISTS account_events (
+            id bigserial PRIMARY KEY, actor text NOT NULL, target text NOT NULL,
+            role text NOT NULL, created_at timestamptz NOT NULL DEFAULT now())''')
+        db.execute('''CREATE TABLE IF NOT EXISTS writer_quota (
+            username text NOT NULL, day text NOT NULL, count integer NOT NULL,
+            PRIMARY KEY(username,day))''')
 
 
 def password_hash(password, salt=None):
@@ -144,6 +166,11 @@ def validate_citations(content, sources):
 def create_draft(prompt, actor):
     with connect() as db:
         day = time.strftime('%Y-%m-%d', time.gmtime())
+        if account(db, actor)['role'] == 'writer':
+            db.execute('INSERT INTO writer_quota VALUES (%s,%s,0) ON CONFLICT DO NOTHING', (actor, day))
+            if not db.execute('''UPDATE writer_quota SET count=count+1
+                WHERE username=%s AND day=%s AND count<5 RETURNING count''', (actor, day)).fetchone():
+                raise HTTPException(429, 'Your five draft requests for today have been used. Existing drafts can still be edited.')
         db.execute('INSERT INTO quota VALUES (%s,0) ON CONFLICT DO NOTHING', (day,))
         if not db.execute('UPDATE quota SET count=count+1 WHERE day=%s AND count<30 RETURNING count', (day,)).fetchone():
             raise HTTPException(429, 'Daily generation limit reached.')
@@ -209,6 +236,51 @@ def principal(request, required=True):
     return row['username'] if row else None
 
 
+def provisioned_accounts():
+    return json.loads(os.environ.get('EDITOR_ACCOUNTS_JSON', '{}'))
+
+
+def account(db, username):
+    # Existing private, operator-created accounts retain their access. Only the
+    # portfolio owner's account can grant reviewer access to registered people.
+    for name, stored in provisioned_accounts().items():
+        if name.casefold() == username.casefold():
+            return {'username': name, 'password_hash': stored,
+                    'role': 'admin' if name == 'jec87' else 'reviewer', 'provisioned': True}
+    row = db.execute('SELECT * FROM accounts WHERE lower(username)=lower(%s) FOR SHARE', (username,)).fetchone()
+    return (dict(row) | {'provisioned': False}) if row else None
+
+
+def require_role(db, username, roles):
+    user = account(db, username)
+    if not user or user['role'] not in roles:
+        raise HTTPException(403, 'Reviewer access is required. Ask the site owner to approve your account.')
+    return user
+
+
+def can_read(row, user):
+    return bool(user and (user['role'] in ('reviewer', 'admin') or row['created_by'] == user['username']))
+
+
+def rate_limit(request, operation, maximum):
+    client = hashlib.sha256((operation + ':' + (request.client.host if request.client else 'unknown')).encode()).hexdigest()
+    window = int(time.time()) // 900
+    with connect() as db:
+        row = db.execute('''INSERT INTO login_attempts VALUES (%s,%s,1)
+            ON CONFLICT(client,bucket) DO UPDATE SET count=login_attempts.count+1 RETURNING count''',
+            (client, window)).fetchone()
+    if row['count'] > maximum:
+        raise HTTPException(429, 'Too many ' + operation + ' attempts. Try again later.')
+
+
+def start_session(db, response, username):
+    token = secrets.token_urlsafe(32)
+    db.execute('INSERT INTO sessions VALUES (%s,%s,%s)',
+               (hashlib.sha256(token.encode()).hexdigest(), username, int(time.time()) + 28800))
+    response.set_cookie('content_session', token, secure=True, httponly=True,
+                        samesite='strict', path='/team', max_age=28800)
+
+
 @app.get('/team')
 def redirect():
     return RedirectResponse('/team/')
@@ -238,24 +310,37 @@ class Login(BaseModel):
 
 @app.post('/team/api/login')
 def login(data: Login, request: Request, response: Response):
-    client = hashlib.sha256((request.client.host if request.client else 'unknown').encode()).hexdigest()
-    window = int(time.time()) // 900
+    rate_limit(request, 'sign-in', 12)
     with connect() as db:
-        row = db.execute('''INSERT INTO login_attempts VALUES (%s,%s,1)
-            ON CONFLICT(client,bucket) DO UPDATE SET count=login_attempts.count+1 RETURNING count''',
-            (client, window)).fetchone()
-    if row['count'] > 12:
-        raise HTTPException(429, 'Too many sign-in attempts. Try again later.')
-    accounts = json.loads(os.environ.get('EDITOR_ACCOUNTS_JSON', '{}'))
-    stored = accounts.get(data.username, 'invalid$invalid')
-    if not hmac.compare_digest(password_hash(data.password, stored.split('$')[0]), stored):
-        raise HTTPException(401, 'Incorrect account or password.')
-    token = secrets.token_urlsafe(32)
+        user = account(db, data.username)
+        stored = user['password_hash'] if user else 'invalid$invalid'
+        if not hmac.compare_digest(password_hash(data.password, stored.split('$')[0]), stored):
+            raise HTTPException(401, 'Incorrect account or password.')
+        start_session(db, response, user['username'])
+        return {'username': user['username'], 'role': user['role']}
+
+
+class Registration(BaseModel):
+    username: str = Field(min_length=1, max_length=32, pattern=r'^[A-Za-z][A-Za-z0-9_-]*$')
+    password: str = Field(min_length=12, max_length=200)
+    password_confirmation: str = Field(min_length=12, max_length=200)
+
+
+@app.post('/team/api/register')
+def register(data: Registration, request: Request, response: Response):
+    rate_limit(request, 'registration', 10)
+    if data.password != data.password_confirmation:
+        raise HTTPException(422, 'The passwords must match.')
     with connect() as db:
-        db.execute('INSERT INTO sessions VALUES (%s,%s,%s)',
-                   (hashlib.sha256(token.encode()).hexdigest(), data.username, int(time.time()) + 28800))
-    response.set_cookie('content_session', token, secure=True, httponly=True, samesite='strict', path='/team', max_age=28800)
-    return {'username': data.username}
+        db.execute('SELECT pg_advisory_xact_lock(373002)')
+        if account(db, data.username):
+            raise HTTPException(409, 'That username is unavailable. Choose another.')
+        if db.execute('SELECT count(*) AS n FROM accounts').fetchone()['n'] >= 100:
+            raise HTTPException(429, 'New account registration is currently full. Contact the site owner.')
+        db.execute('INSERT INTO accounts(username,password_hash) VALUES (%s,%s)',
+                   (data.username, password_hash(data.password)))
+        start_session(db, response, data.username)
+    return {'username': data.username, 'role': 'writer'}
 
 
 @app.post('/team/api/logout')
@@ -269,7 +354,37 @@ def logout(request: Request, response: Response):
 
 @app.get('/team/api/session')
 def session(request: Request):
-    return {'username': principal(request, required=False)}
+    username = principal(request, required=False)
+    with connect() as db:
+        user = account(db, username) if username else None
+    return {'username': user['username'] if user else None, 'role': user['role'] if user else None}
+
+
+@app.get('/team/api/accounts')
+def list_accounts(request: Request):
+    actor = principal(request)
+    with connect() as db:
+        require_role(db, actor, ('admin',))
+        return db.execute('SELECT username,role,created_at FROM accounts ORDER BY created_at DESC').fetchall()
+
+
+class AccessChange(BaseModel):
+    role: Literal['writer', 'reviewer']
+
+
+@app.post('/team/api/accounts/{username}/role')
+def change_role(username: str, data: AccessChange, request: Request):
+    actor = principal(request)
+    with connect() as db:
+        require_role(db, actor, ('admin',))
+        if any(name.casefold() == username.casefold() for name in provisioned_accounts()):
+            raise HTTPException(403, 'Operator-created accounts are managed privately.')
+        row = db.execute('UPDATE accounts SET role=%s WHERE lower(username)=lower(%s) RETURNING username,role',
+                         (data.role, username)).fetchone()
+        if not row:
+            raise HTTPException(404, 'Registered account not found.')
+        db.execute('INSERT INTO account_events(actor,target,role) VALUES (%s,%s,%s)', (actor, row['username'], data.role))
+        return row
 
 
 @app.get('/team/api/guides')
@@ -281,17 +396,21 @@ def published():
 
 @app.get('/team/api/queue')
 def queue(request: Request):
-    principal(request)
+    actor = principal(request)
     with connect() as db:
-        return db.execute('SELECT * FROM guides ORDER BY updated_at DESC LIMIT 50').fetchall()
+        user = account(db, actor)
+        if user and user['role'] in ('reviewer', 'admin'):
+            return db.execute('SELECT * FROM guides ORDER BY updated_at DESC LIMIT 50').fetchall()
+        return db.execute('SELECT * FROM guides WHERE created_by=%s ORDER BY updated_at DESC LIMIT 50', (actor,)).fetchall()
 
 
 @app.get('/team/api/guides/{identifier}')
 def guide(identifier: str, request: Request):
-    user = principal(request, required=False)
+    actor = principal(request, required=False)
     with connect() as db:
+        user = account(db, actor) if actor else None
         row = db.execute('SELECT * FROM guides WHERE id=%s', (identifier,)).fetchone()
-        if not row or (not user and (row['state'] != 'published' or not current_sources(db, row['sources']))):
+        if not row or (not can_read(row, user) and (row['state'] != 'published' or not current_sources(db, row['sources']))):
             raise HTTPException(404, 'Guide not available in the public library.')
         row['events'] = db.execute('SELECT action,actor,version,note,created_at FROM events WHERE guide_id=%s ORDER BY id', (identifier,)).fetchall()
         return row
@@ -315,6 +434,8 @@ def revise(identifier: str, data: Revision, request: Request):
     actor = principal(request)
     with connect() as db:
         row = db.execute('SELECT * FROM guides WHERE id=%s FOR UPDATE', (identifier,)).fetchone()
+        if row and not can_read(row, account(db, actor)):
+            raise HTTPException(403, 'You can only edit your own drafts.')
         if not row or row['version'] != data.version:
             raise HTTPException(409, 'Guide changed. Reload it before saving.')
         validate_citations(data, row['sources'])
@@ -340,6 +461,7 @@ def review(identifier: str, data: Review, request: Request):
     if len(data.note.strip()) < 10:
         raise HTTPException(422, 'Record a meaningful decision reason.')
     with connect() as db:
+        require_role(db, actor, ('reviewer', 'admin'))
         row = db.execute('SELECT * FROM guides WHERE id=%s FOR UPDATE', (identifier,)).fetchone()
         if not row or row['version'] != data.version:
             raise HTTPException(409, 'Guide changed. Reload before reviewing.')

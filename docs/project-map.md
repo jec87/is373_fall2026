@@ -83,3 +83,12 @@ project cards. The header has four primary links; the footer retains the
 theme selector and project evidence. /rag redirects to /reset. Source files
 for the historical assistant remain in the repository. See
 portfolio-refresh.md for the design rationale and verification.
+
+## Source Desk self-registration
+
+`source-desk/app.py` now defines registered PostgreSQL accounts and owner-approved
+reviewer roles. `source-desk/site/` contains the public signup form and the
+owner's reviewer-access panel. No additional API keys are required for classmates.
+The existing Source Desk deployment initializes the additive schema; existing
+guides and review history are retained. See [account setup, checks and limits](source-desk-accounts.md).
+Real classmate review remains a separate check after deployment.

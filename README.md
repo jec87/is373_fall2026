@@ -166,3 +166,5 @@ Verified SSH settings:
 [Reset study-break prototype and verification](docs/reset-release.md)
 
 [Personal portfolio refresh and checks](docs/portfolio-refresh.md)
+
+[Source Desk account registration and reviewer access](docs/source-desk-accounts.md)

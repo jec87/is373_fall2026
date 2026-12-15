@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Source Desk — IS373 team guides</title>
-<link rel="stylesheet" href="/team/style.css?v=1">
-<script src="/team/desk.js?v=1" defer>
+<link rel="stylesheet" href="/team/style.css?v=2">
+<script src="/team/desk.js?v=2" defer>
 </script>
 </head>
 <body>
@@ -14,6 +14,7 @@
 <a class="brand" href="/team/">▤ Source Desk <span>IS373 team publishing</span>
 </a>
 <nav aria-label="Main">
+<button id="account-link" type="button" class="quiet">Sign in / Create account</button>
 <a href="https://jiyeonchoi.xyz/work/source-desk">Project article</a>
 <a href="https://github.com/BombayV/is373-group-project">Code</a>
 </nav>
@@ -47,14 +48,29 @@
 </section>
 <section id="desk" hidden>
 <div id="login-panel">
-<h2>Editor sign-in</h2>
-<p class="help">Editors use an account provisioned by the team operator. Reader access is public.</p>
+<h2>Your Source Desk account</h2>
+<p class="help">Create an account to prepare your own drafts. Reading published guides is public. The site owner approves reviewer access separately.</p>
+<div class="actions" aria-label="Account options">
+<button id="sign-in-option" type="button" aria-pressed="true">Sign in</button>
+<button id="create-account-option" type="button" aria-pressed="false">Create account</button>
+</div>
 <form id="login">
 <label for="username">Account</label>
 <input id="username" name="username" autocomplete="username" required>
 <label for="password">Password</label>
 <input id="password" name="password" type="password" autocomplete="current-password" required>
 <button type="submit">Sign in</button>
+</form>
+<form id="register" hidden>
+<label for="new-username">Choose a username</label>
+<input id="new-username" name="username" autocomplete="username" minlength="1" maxlength="32" pattern="[A-Za-z][A-Za-z0-9_\-]*" aria-describedby="username-help" required>
+<p id="username-help" class="help">Start with a letter. Use letters, numbers, underscores or hyphens. Your username appears on your drafts and review decisions.</p>
+<label for="new-password">Choose a password</label>
+<input id="new-password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="200" required>
+<p class="help">Use at least 12 characters. Keep a copy in your password manager; password recovery is not available yet.</p>
+<label for="confirm-password">Confirm password</label>
+<input id="confirm-password" name="password_confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="200" required>
+<button type="submit">Create my account</button>
 </form>
 </div>
 <div id="editor-panel" hidden>
@@ -64,12 +80,18 @@
 </div>
 <p id="signed-in" class="help">
 </p>
+<p id="access-help" class="help"></p>
+<section id="account-management" hidden aria-labelledby="account-heading">
+<h3 id="account-heading">Reviewer access</h3>
+<p class="help">Ask your classmate to create their own account first. Grant reviewer access to someone you trust to check sources and record an independent decision. Reviewers can read and revise the review queue; they cannot approve their own latest edit.</p>
+<div id="account-list" class="cards"></div>
+</section>
 <details class="generate">
 <summary>Prepare a new draft</summary>
 <form id="generate">
 <label for="prompt">Reader’s question or guide purpose</label>
 <textarea id="prompt" minlength="5" maxlength="1200" required>What should an IS373 student check before publishing an AI-prepared study guide?</textarea>
-<p class="help">Three short AI-assisted summaries are embedded and ranked in PostgreSQL/pgvector. The model uses those passages to draft cited claims. Generation is limited to 30 requests per day.</p>
+<p class="help">Three short AI-assisted summaries are embedded and ranked in PostgreSQL/pgvector. The model uses those passages to draft cited claims. New accounts can request five drafts per day, within the shared daily limit of 30.</p>
 <button type="submit">Generate a cited draft</button>
 </form>
 </details>
@@ -134,7 +156,7 @@
 <p>AI drafts and organizes content. Authenticated accounts record decisions; account activity alone does not establish a person’s understanding. Classmate review and each member’s contributions are documented in the project record.</p>
 <details>
 <summary>Model use and permissions</summary>
-<p>Draft requests go to Jina for embedding and to Google Gemini with retrieved source summaries for generation. Keep personal information and secrets out of prompts. Import and account provisioning are operator-only SSH tasks. The public library exposes approved guides only, and changed imported sources remove affected guides from public availability until fresh review.</p>
+<p>Draft requests go to Jina for embedding and to Google Gemini with retrieved source summaries for generation. Keep personal information and secrets out of prompts. Anyone can register to prepare their own drafts. Only the site owner grants reviewer access; imports remain operator-only. The public library exposes approved guides only, and changed imported sources remove affected guides from public availability until fresh review.</p>
 </details>
 </section>
 </main>
