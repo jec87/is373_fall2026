@@ -17,7 +17,7 @@ jobs:
           POSTGRES_DB: source_desk_test
           POSTGRES_PASSWORD: test-only-password
         ports: ['5432:5432']
-        options: --health-cmd 'pg_isready -U content' --health-interval 5s --health-timeout 3s --health-retries 20
+        options: --health-cmd "pg_isready -U content" --health-interval 5s --health-timeout 3s --health-retries 20
     defaults:
       run:
         working-directory: source-desk
