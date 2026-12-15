@@ -51,7 +51,7 @@ export const projects = [
       "The team recorded ten passing workflow tests and confirmed publication of version 2. A changed imported source now withdraws affected output until a fresh draft is reviewed. These are team results.",
     reflection:
       "A working URL can point to changed instructions. Comparing imported snapshots catches changes after import. An editor still has to open the original page to find changes that have not been imported.",
-    demo: "https://portfolio.bombayv.com/team/",
+    demo: "/team/",
     repository: group,
     evidence:
       group + "/blob/main/docs/project-record.md#checks-and-improvement",
