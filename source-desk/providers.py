@@ -25,20 +25,38 @@ def call(kind, body):
         }
     else:
         raise ValueError('Unknown model operation')
+    provider = 'Jina' if kind == 'embedding' else 'Gemini'
     if not key:
-        raise HTTPException(503, 'Model access is not configured.')
+        raise HTTPException(503, provider + ' API key is missing from the server configuration.')
     try:
         response = httpx.post(url, headers=headers, json=payload, timeout=45)
         response.raise_for_status()
         data = response.json()
         if kind == 'generation':
             candidate = data['candidates'][0]
+            if candidate.get('finishReason') == 'MAX_TOKENS':
+                raise HTTPException(503, 'Gemini stopped before completing the draft (output token limit). No draft was saved.')
             if candidate.get('finishReason') != 'STOP':
-                raise ValueError('Incomplete or blocked draft')
+                raise HTTPException(503, 'Gemini did not return a completed draft. The response may have been blocked. No draft was saved.')
             content = ''.join(part.get('text', '') for part in candidate['content']['parts'] if not part.get('thought'))
             if not content:
                 raise ValueError('Empty draft')
             return {'choices': [{'message': {'content': content}}]}
         return data
-    except (httpx.HTTPError, ValueError, KeyError, IndexError, TypeError) as exc:
-        raise HTTPException(503, 'Model service unavailable, response incomplete, or free allowance exhausted. No fallback was used.') from exc
+    except httpx.HTTPStatusError as exc:
+        code = exc.response.status_code
+        reasons = {
+            400: 'rejected the request. Check the configured model and API key restrictions.',
+            401: 'rejected authentication. Check that the correct API key is saved.',
+            403: 'denied access. Check account eligibility, project access and API key restrictions.',
+            404: 'could not find the configured model or endpoint.',
+            429: 'rate limit or quota reached. Check this project’s model quota before retrying. The key alone does not guarantee free quota.',
+        }
+        reason = reasons.get(code, 'could not complete the request. The provider may be temporarily unavailable.')
+        raise HTTPException(503, provider + ' HTTP ' + str(code) + ': ' + reason + ' No fallback was used.') from exc
+    except httpx.TimeoutException as exc:
+        raise HTTPException(503, provider + ' did not respond within 45 seconds. No fallback was used.') from exc
+    except httpx.HTTPError as exc:
+        raise HTTPException(503, provider + ' could not be reached from the server. No fallback was used.') from exc
+    except (ValueError, KeyError, IndexError, TypeError) as exc:
+        raise HTTPException(503, provider + ' returned an empty or unexpected response. No draft was saved.') from exc
