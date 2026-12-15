@@ -1,0 +1,80 @@
+name: Deploy my Source Desk
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: jiyeon-source-desk-deployment
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector@sha256:484e838076e04939d27d3e176e91c86eea96236126023be8d3059761122e579f
+        env:
+          POSTGRES_USER: content
+          POSTGRES_DB: source_desk_test
+          POSTGRES_PASSWORD: test-only-password
+        ports: ['5432:5432']
+        options: --health-cmd 'pg_isready -U content' --health-interval 5s --health-timeout 3s --health-retries 20
+    defaults:
+      run:
+        working-directory: source-desk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests -v
+        env:
+          PGHOST: localhost
+          PGUSER: content
+          PGDATABASE: source_desk_test
+          PGPASSWORD: test-only-password
+  deploy:
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare private settings
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          JINA_API_KEY: ${{ secrets.JINA_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SOURCE_DESK_EDITOR_PASSWORD: ${{ secrets.SOURCE_DESK_EDITOR_PASSWORD }}
+        run: |
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/source_desk_key
+          printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          names = ('JINA_API_KEY', 'GEMINI_API_KEY', 'SOURCE_DESK_EDITOR_PASSWORD')
+          data = {name: os.environ.get(name, '') for name in names}
+          for name, value in data.items():
+              if not value or any(c in value for c in "\r\n'\x00"):
+                  raise SystemExit('Add a valid GitHub Actions secret named ' + name)
+          if len(data['SOURCE_DESK_EDITOR_PASSWORD']) < 16:
+              raise SystemExit('Editor password must be at least 16 characters.')
+          (Path(os.environ['RUNNER_TEMP']) / 'private-input.json').write_text(json.dumps(data))
+          PY
+      - name: Install this copy on DigitalOcean
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          set -euo pipefail
+          trap 'rm -f "$RUNNER_TEMP/private-input.json" ~/.ssh/source_desk_key' EXIT
+          test -n "$SSH_HOST" && test -n "$SSH_USER"
+          ssh -i ~/.ssh/source_desk_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'umask 077; mkdir -p "$HOME/.local/share/jiyeon-source-desk"'
+          tar --exclude=.env --exclude='.env.*' --exclude=__pycache__ --exclude=.git -czf "$RUNNER_TEMP/source-desk.tar.gz" -C source-desk .
+          scp -i ~/.ssh/source_desk_key -o StrictHostKeyChecking=yes "$RUNNER_TEMP/source-desk.tar.gz" "$RUNNER_TEMP/private-input.json" "$SSH_USER@$SSH_HOST:.local/share/jiyeon-source-desk/"
+          ssh -i ~/.ssh/source_desk_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'set -eu; cd "$HOME/.local/share/jiyeon-source-desk"; trap "rm -f private-input.json source-desk.tar.gz" EXIT; tar -xzf source-desk.tar.gz; bash deployment/deploy.sh'
+      - name: Remove private runner files
+        if: always()
+        run: rm -f "$RUNNER_TEMP/private-input.json" ~/.ssh/source_desk_key
