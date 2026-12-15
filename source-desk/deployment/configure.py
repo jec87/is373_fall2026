@@ -29,7 +29,7 @@ def configure(root, data):
         'PGPASSWORD': db_password,
         'JINA_API_KEY': data['JINA_API_KEY'],
         'GEMINI_API_KEY': data['GEMINI_API_KEY'],
-        'GEMINI_MODEL': 'gemini-2.5-flash-lite',
+        'GEMINI_MODEL': 'gemini-3.1-flash-lite',
         'PUBLIC_ORIGIN': 'https://jiyeonchoi.xyz',
         'EDITOR_ACCOUNTS_JSON': json.dumps(accounts, separators=(',', ':')),
     }

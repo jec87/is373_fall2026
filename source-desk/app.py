@@ -20,7 +20,7 @@ from pydantic import BaseModel, Field, ValidationError
 
 ROOT = Path(__file__).parent
 EMBED_MODEL = 'jina-embeddings-v5-text-nano'
-GEN_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-2.5-flash-lite')
+GEN_MODEL = os.environ.get('GEMINI_MODEL', 'gemini-3.1-flash-lite')
 PUBLIC_ORIGIN = os.environ.get('PUBLIC_ORIGIN', 'https://jiyeonchoi.xyz')
 app = FastAPI(title='IS373 Source Desk')
 
