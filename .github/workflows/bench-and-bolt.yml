@@ -4,6 +4,11 @@ on:
     branches: [main]
     paths: ['.github/workflows/bench-and-bolt.yml']
   workflow_dispatch:
+    inputs:
+      setup_staff:
+        description: Create or reset staff login using the configured secret
+        type: boolean
+        default: false
 permissions:
   contents: read
   packages: write
@@ -15,22 +20,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        if: ${{ !inputs.setup_staff }}
         with:
           repository: jec87/is218-bench-and-bolt
           ref: main
       - uses: actions/setup-python@v5
+        if: ${{ !inputs.setup_staff }}
         with:
           python-version: '3.13'
       - name: Test the actual application
+        if: ${{ !inputs.setup_staff }}
         run: |
           pip install -r requirements.txt
           python -m pytest -q
       - uses: docker/login-action@v3
+        if: ${{ !inputs.setup_staff }}
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: Build and publish app
+        if: ${{ !inputs.setup_staff }}
         run: |
           docker build -t ghcr.io/jec87/is373_fall2026:bench-${{ github.sha }} .
           docker push ghcr.io/jec87/is373_fall2026:bench-${{ github.sha }}
@@ -46,6 +56,7 @@ jobs:
           printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
           chmod 600 ~/.ssh/known_hosts
       - name: Deploy full app with persistent storage
+        if: ${{ !inputs.setup_staff }}
         env:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_USER: ${{ secrets.SSH_USER }}
@@ -123,3 +134,60 @@ jobs:
           trap - ERR
           sudo -n docker rm bench-and-bolt-previous 2>/dev/null || true
           REMOTE
+      - name: Provision the staff account and verify the login
+        if: ${{ inputs.setup_staff }}
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          BENCH_STAFF_PASSWORD: ${{ secrets.BENCH_STAFF_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ "${#BENCH_STAFF_PASSWORD}" -lt 12 ]; then
+            echo '::error::Set BENCH_STAFF_PASSWORD to a new password of at least 12 characters in repository secrets.'
+            exit 1
+          fi
+          program=$(python3 - <<'PYTHON'
+          import base64
+          script = '''import re, sys
+          from database import get_connection
+          from werkzeug.security import generate_password_hash, check_password_hash
+          from werkzeug.test import Client
+          from werkzeug.wrappers import Response
+          from wsgi import application
+          password = sys.stdin.read()
+          if len(password) < 12 or chr(10) in password or chr(13) in password:
+              raise SystemExit('Password must be at least 12 characters without line breaks.')
+          with get_connection() as db:
+              db.execute('BEGIN IMMEDIATE')
+              staff = db.execute('SELECT id, role FROM users WHERE email = ?', ('staff',)).fetchone()
+              if staff and staff['role'] != 'admin':
+                  raise SystemExit('Username staff belongs to a non-admin account. No account was changed.')
+              password_hash = generate_password_hash(password)
+              if staff:
+                  db.execute('UPDATE users SET password = ? WHERE id = ? AND role = ?', (password_hash, staff['id'], 'admin'))
+                  action = 'reset'
+              else:
+                  db.execute('INSERT INTO users(name, email, password, role) VALUES(?,?,?,?)', ('Workshop staff', 'staff', password_hash, 'admin'))
+                  action = 'created'
+              record = db.execute('SELECT role, password FROM users WHERE email = ?', ('staff',)).fetchone()
+              if record['role'] != 'admin' or not check_password_hash(record['password'], password):
+                  raise SystemExit('Account verification failed; transaction rolled back.')
+          client = Client(application, Response)
+          base_url = 'https://localhost'
+          sign_in = client.get('/bench-and-bolt/login/admin', base_url=base_url)
+          token = re.search('name="csrf" value="([^"]+)"', sign_in.get_data(as_text=True))
+          if sign_in.status_code != 200 or not token:
+              raise SystemExit('Staff account is saved, but login page verification failed.')
+          response = client.post('/bench-and-bolt/login/admin', base_url=base_url, data={'email':'staff','password':password,'csrf':token.group(1)})
+          if response.status_code != 302 or not response.headers.get('Location', '').endswith('/bench-and-bolt/queue'):
+              raise SystemExit('Staff account is saved, but login verification failed.')
+          dashboard = client.get('/bench-and-bolt/queue', base_url=base_url)
+          if dashboard.status_code != 200:
+              raise SystemExit('Login succeeded, but the staff dashboard failed to open.')
+          print('Hosted staff account ' + action + '. Verified staff sign-in and protected repair dashboard.')
+          '''
+          print(base64.b64encode(script.encode()).decode())
+          PYTHON
+          )
+          printf '%s' "$BENCH_STAFF_PASSWORD" | ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" \
+            "sudo -n docker exec -i bench-and-bolt python -c \"import base64; exec(base64.b64decode('$program'))\""
