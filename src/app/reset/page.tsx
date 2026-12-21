@@ -290,7 +290,7 @@ export default function Reset() {
                 </button>
               </div>
               <p className={s.note}>
-                18 original demo ideas · free with supplies you already have ·
+                30 original demo ideas · free with supplies you already have ·
                 no account needed
               </p>
             </>
