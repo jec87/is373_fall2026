@@ -110,3 +110,15 @@ much better and easier to navigate and Reset as useful and something they could
 see themselves using. [Issue #1](https://github.com/jec87/is373_fall2026/issues/1) records the feedback.
 The classmate's exact retrieval questions and passage results were not recorded.
 See [Individual Improve](review-4-individual.md) for the full account.
+
+## Short-break catalog update — December 20, 2026
+
+A tired student choosing at most five minutes, any energy and a desk setting
+received an empty shelf. The original seated listening and quiet-pause
+activities can be done at a desk, so their setting is now desk (which also
+matches indoors). Twelve original five-minute suggestions were added; both
+catalogs now contain 30 records. All six moods have a five-minute choice in
+each setting when energy is unrestricted. Energy, time, setting and mood remain
+strict filters; unsupported combinations still return no matches. Seven Python
+tests passed locally, including the reported combination and five-minute coverage.
+The normal production image build reimports the source index.
