@@ -73,7 +73,9 @@ The individual demo at /reset uses src/app/reset/page.tsx and reset.module.css.
 Source cards live in rag/reset/activities.json with a matching static catalog
 in src/content/reset-activities.json. The original portfolio assistant remains
 at /rag. /api/reset invokes rag/reset/recommend.py. The existing importer also
-imports the separate reset Chroma collection. See reset-release.md for checks.
+imports the separate reset Chroma collection. The 30-record catalog includes a
+five-minute option for every mood and setting when energy is unrestricted.
+See reset-release.md for checks.
 
 ## Personal portfolio presentation
 
