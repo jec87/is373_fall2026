@@ -185,3 +185,34 @@ jobs:
           trap - ERR
           sudo -n docker rm digital-closet-previous 2>/dev/null || true
           REMOTE
+      - name: Verify deployed Discover script and Unsplash feed
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+        run: |
+          set -euo pipefail
+          expected=$(sha256sum static/discover.js | cut -d ' ' -f 1)
+          actual=$(curl -fsS "https://jiyeonchoi.xyz/digital-closet/static/discover.js?v=$GITHUB_RUN_ID" | sha256sum | cut -d ' ' -f 1)
+          if [ "$expected" != "$actual" ]; then
+            echo '::error::The publicly served Discover script differs from the deployed source.'
+            exit 1
+          fi
+          echo 'Public Discover script matches the checked-out source.'
+          template_expected=$(sha256sum templates/discover.html | cut -d ' ' -f 1)
+          template_actual=$(ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'sudo -n docker exec digital-closet sha256sum /app/templates/discover.html' | cut -d ' ' -f 1)
+          test "$template_expected" = "$template_actual"
+          echo 'Deployed Discover template matches the checked-out source.'
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes "$SSH_USER@$SSH_HOST" 'sudo -n docker exec -i digital-closet python -' <<'PY'
+          import os, urllib.error
+          from discover_feed import get_photos
+          if not os.environ.get('UNSPLASH_ACCESS_KEY'):
+              print('Unsplash status: no access key configured; saved references remain available.')
+          else:
+              try:
+                  result = get_photos()
+                  print('Unsplash status: live API returned', len(result['photos']), 'photos.')
+              except urllib.error.HTTPError as error:
+                  print('Unsplash status: API returned HTTP', error.code, '; saved references remain available.')
+              except Exception as error:
+                  print('Unsplash status: request failed with', type(error).__name__, '; saved references remain available.')
+          PY
