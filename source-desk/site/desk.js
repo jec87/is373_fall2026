@@ -10,6 +10,16 @@ function element(tag, text, className) {
   return node;
 }
 
+// Link only the two relocated course-brief sections to their current domain.
+// Keep the reviewed source URL, snapshot hash, and approval history unchanged.
+function currentSourceUrl(url) {
+  const oldBase = 'https://kaw393939.github.io/is373-studio/projects/group.html#';
+  const newBase = 'https://keithwilliams.org/is373-studio/projects/group.html#';
+  const sections = ['choose-a-bounded-problem', 'research-the-system-and-process'];
+  const section = sections.find(value => url === oldBase + value);
+  return section ? newBase + section : url;
+}
+
 async function api(path, body) {
   const response = await fetch('/team/api/' + path, body === undefined ? {} : {
     method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)
@@ -126,7 +136,7 @@ async function openGuide(id) {
     item.append(element('p', claim.text));
     const source = guide.sources.find(source => source.id === claim.source_id);
     const link = element('a', 'Check source · ' + source.title);
-    link.href = source.url;
+    link.href = currentSourceUrl(source.url);
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     item.append(link);
@@ -137,6 +147,12 @@ async function openGuide(id) {
     const item = element('details', null, 'source');
     item.append(element('summary', source.title));
     item.append(element('p', source.text), element('p', 'Accessed ' + source.accessed + ' · ' + source.permission, 'help'));
+    const original = element('a', 'Open current original source');
+    original.href = currentSourceUrl(source.url);
+    original.target = '_blank';
+    original.rel = 'noopener noreferrer';
+    item.append(original);
+    if (currentSourceUrl(source.url) !== source.url) item.append(element('p', 'Recorded URL at review: ' + source.url, 'help'));
     item.append(element('p', 'Snapshot ' + source.hash.slice(0, 16), 'help'));
     document.querySelector('#source-records').append(item);
   });
