@@ -21,7 +21,7 @@
     "steps": "Choose one song you already have access to. Listen without doing another task.",
     "minutes": 5,
     "energy": "low",
-    "place": "indoors",
+    "place": "desk",
     "moods": [
       "tired",
       "overwhelmed"
@@ -261,7 +261,7 @@
     "steps": "Set a five-minute timer. Sit comfortably and take a screen-free pause without adding another task.",
     "minutes": 5,
     "energy": "low",
-    "place": "indoors",
+    "place": "desk",
     "moods": [
       "tired",
       "overwhelmed"
@@ -283,6 +283,207 @@
       "bored"
     ],
     "supplies": "Three everyday objects",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-19",
+    "title": "Look away from the screen",
+    "steps": "Put your screen aside. Spend a few minutes noticing the shapes and colors of objects around your desk.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "tired",
+      "overwhelmed"
+    ],
+    "supplies": "Nothing extra",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-20",
+    "title": "Tiny gratitude note",
+    "steps": "Write three small things you enjoyed today, then put your pen down.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "tired",
+      "bored",
+      "overwhelmed"
+    ],
+    "supplies": "Paper and a pen",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-21",
+    "title": "Send a little hello",
+    "steps": "Send a short friendly message to someone you know. You do not have to wait for a reply.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "social",
+      "tired"
+    ],
+    "supplies": "Your phone or computer",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-22",
+    "title": "Paper fold challenge",
+    "steps": "Fold a piece of scrap paper into a simple shape, then try a second shape.",
+    "minutes": 5,
+    "energy": "medium",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "restless",
+      "bored"
+    ],
+    "supplies": "Scrap paper",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-23",
+    "title": "Mini word game",
+    "steps": "Pick a letter and list five everyday objects beginning with it. Choose another letter if time allows.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "bored",
+      "creative"
+    ],
+    "supplies": "Paper and a pen",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-24",
+    "title": "Nature noticing",
+    "steps": "Find a comfortable spot outside. Notice three colors, three shapes, and three sounds nearby.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "outdoors",
+    "moods": [
+      "tired",
+      "overwhelmed",
+      "creative",
+      "bored"
+    ],
+    "supplies": "A comfortable outdoor spot",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-25",
+    "title": "One-minute photo hunt",
+    "steps": "Look for three interesting details nearby and take a photo of each without photographing people.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "outdoors",
+    "moods": [
+      "creative",
+      "bored",
+      "restless"
+    ],
+    "supplies": "Your phone or camera",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-26",
+    "title": "Outdoor hello",
+    "steps": "Step outside to a comfortable spot and send a quick hello to a friend, or share something interesting you noticed.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "outdoors",
+    "moods": [
+      "social",
+      "tired"
+    ],
+    "supplies": "Your phone",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-27",
+    "title": "Short outside loop",
+    "steps": "Walk a short, familiar, accessible route outside and return before your break ends.",
+    "minutes": 5,
+    "energy": "medium",
+    "place": "outdoors",
+    "moods": [
+      "restless",
+      "bored",
+      "social"
+    ],
+    "supplies": "A nearby accessible route",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-28",
+    "title": "Two-person word chain",
+    "steps": "If someone is nearby and willing, take turns saying a word that starts with the previous word's last letter.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "indoors",
+    "moods": [
+      "social",
+      "bored",
+      "creative"
+    ],
+    "supplies": "A willing partner",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-29",
+    "title": "Room reset",
+    "steps": "Choose one small surface and put stray items where they belong. Stop once your break ends.",
+    "minutes": 5,
+    "energy": "medium",
+    "place": "indoors",
+    "moods": [
+      "overwhelmed",
+      "restless",
+      "bored"
+    ],
+    "supplies": "A small accessible surface",
+    "cost": 0,
+    "kind": "Original demo activity",
+    "permission": "Created for Reset with AI assistance; reusable within this project."
+  },
+  {
+    "id": "RST-30",
+    "title": "Make a tiny playlist",
+    "steps": "Choose three songs you already have access to for a future study break.",
+    "minutes": 5,
+    "energy": "low",
+    "place": "desk",
+    "moods": [
+      "creative",
+      "bored",
+      "tired"
+    ],
+    "supplies": "Your own music",
     "cost": 0,
     "kind": "Original demo activity",
     "permission": "Created for Reset with AI assistance; reusable within this project."

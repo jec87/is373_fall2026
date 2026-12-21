@@ -8,7 +8,7 @@ export default function Sources() {
       <div className="page-intro">
         <h1>Small breaks, open sources.</h1>
         <p>
-          These 18 suggestions were created for this demo with AI assistance.
+          These 30 suggestions were created for this demo with AI assistance.
           Durations are planning estimates. Each is free if you already have the
           listed supplies. They are not local event listings or claims about
           health benefits.
